@@ -1022,22 +1022,23 @@
 
       traj.cliffBadgeGroup = svgEl('g', { class: 'viz-cliff-badge' });
       var badgeRect = svgEl('rect', {
-        x: (cliffX - 58).toFixed(1),
+        x: (cliffX - 60).toFixed(1),
         y: '4',
-        width: '128',
+        width: '132',
         height: '20',
-        rx: '10',
-        fill: '#ECFDF5',
-        stroke: '#A7F3D0',
+        rx: '6',
+        fill: 'rgba(255, 255, 255, 0.92)',
+        stroke: 'rgba(10, 37, 64, 0.12)',
         'stroke-width': '1'
       });
       traj.cliffBadgeText = svgEl('text', {
         x: (cliffX + 6).toFixed(1),
         y: '17.5',
         'text-anchor': 'middle',
-        fill: '#047857',
-        'font-size': '10',
-        'font-weight': '700'
+        fill: '#0A2540',
+        'font-size': '9.5',
+        'font-weight': '600',
+        'letter-spacing': '0.01em'
       });
       traj.cliffBadgeText.textContent = '90-Day Cliff';
       traj.cliffBadgeGroup.appendChild(badgeRect);
@@ -1336,8 +1337,9 @@
       if (gauge.statusPill) {
         gauge.statusPill.textContent = tone.label;
         gauge.statusPill.style.color = tone.color;
-        gauge.statusPill.style.backgroundColor = tone.bg;
-        gauge.statusPill.style.borderColor = tone.border;
+      }
+      if (gauge.statusDot) {
+        gauge.statusDot.style.backgroundColor = tone.color;
       }
     }
 
@@ -1442,12 +1444,12 @@
       });
       svg.appendChild(gauge.arcPath);
 
-      // Scale Endpoint Labels (0 / 50 / 100)
-      var lbl0 = svgEl('text', { x: '48', y: '188', fill: '#6B7280', 'font-size': '10.5', 'font-weight': '600', 'text-anchor': 'middle' });
+      // Scale Endpoint Labels (0 / 50 / 100 — cleanly offset outside arc caps)
+      var lbl0 = svgEl('text', { x: '34', y: '198', fill: '#697386', 'font-size': '10', 'font-weight': '600', 'text-anchor': 'middle' });
       lbl0.textContent = '0';
-      var lbl50 = svgEl('text', { x: '140', y: '19', fill: '#6B7280', 'font-size': '10.5', 'font-weight': '600', 'text-anchor': 'middle' });
+      var lbl50 = svgEl('text', { x: '140', y: '14', fill: '#697386', 'font-size': '10', 'font-weight': '600', 'text-anchor': 'middle' });
       lbl50.textContent = '50';
-      var lbl100 = svgEl('text', { x: '232', y: '188', fill: '#6B7280', 'font-size': '10.5', 'font-weight': '600', 'text-anchor': 'middle' });
+      var lbl100 = svgEl('text', { x: '246', y: '198', fill: '#697386', 'font-size': '10', 'font-weight': '600', 'text-anchor': 'middle' });
       lbl100.textContent = '100';
       svg.appendChild(lbl0);
       svg.appendChild(lbl50);
@@ -1459,19 +1461,19 @@
         transform: 'rotate(-120 140 132)'
       });
       var needlePoly = svgEl('polygon', {
-        points: '140,62 143.6,132 136.4,132',
+        points: '140,62 143.2,132 136.8,132',
         fill: '#0A2540'
       });
       var needleTail = svgEl('circle', {
         cx: '140',
         cy: '132',
-        r: '7.5',
+        r: '7',
         fill: '#0A2540'
       });
       var needlePin = svgEl('circle', {
         cx: '140',
         cy: '132',
-        r: '3',
+        r: '2.8',
         fill: '#FFFFFF'
       });
       gauge.needleGroup.appendChild(needlePoly);
@@ -1486,8 +1488,8 @@
         'text-anchor': 'middle',
         fill: '#0A2540',
         'font-size': '30',
-        'font-weight': '700',
-        'letter-spacing': '-0.03em'
+        'font-weight': '650',
+        'letter-spacing': '-0.035em'
       });
       gauge.scoreText.style.fontVariantNumeric = 'tabular-nums';
       gauge.scoreText.textContent = '0';
@@ -1496,9 +1498,10 @@
         x: '140',
         y: '194',
         'text-anchor': 'middle',
-        fill: '#6B7280',
-        'font-size': '11',
-        'font-weight': '600'
+        fill: '#697386',
+        'font-size': '10',
+        'font-weight': '600',
+        'letter-spacing': '0.08em'
       });
       subTxt.textContent = 'OUT OF 100';
 
@@ -1506,20 +1509,31 @@
       svg.appendChild(subTxt);
       wrap.appendChild(svg);
 
-      // Status Pill
+      // Refined Editorial Status Line (no loud colored pill box)
+      var statusRow = document.createElement('div');
+      statusRow.style.display = 'inline-flex';
+      statusRow.style.alignItems = 'center';
+      statusRow.style.gap = '7px';
+      statusRow.style.marginTop = '2px';
+
+      var statusDot = document.createElement('span');
+      statusDot.style.width = '7px';
+      statusDot.style.height = '7px';
+      statusDot.style.borderRadius = '999px';
+      statusDot.style.backgroundColor = '#0F766E';
+      gauge.statusDot = statusDot;
+
       var pill = document.createElement('span');
       pill.className = 'viz-gauge-status';
-      pill.style.display = 'inline-flex';
-      pill.style.alignItems = 'center';
-      pill.style.padding = '5px 12px';
-      pill.style.borderRadius = '999px';
       pill.style.fontSize = '12px';
-      pill.style.fontWeight = '700';
-      pill.style.border = '1px solid #E5E7EB';
+      pill.style.fontWeight = '600';
       pill.style.letterSpacing = '0.01em';
       pill.textContent = 'Controlled Readiness';
       gauge.statusPill = pill;
-      wrap.appendChild(pill);
+
+      statusRow.appendChild(statusDot);
+      statusRow.appendChild(pill);
+      wrap.appendChild(statusRow);
 
       // Compact Zone Legend
       var zoneLegend = document.createElement('div');
@@ -2026,6 +2040,11 @@
       var cards = container.querySelectorAll('.finding-card');
       if (cards.length === 0) return;
 
+      // Always keep executive findings cards visible (never trap at opacity: 0)
+      cards.forEach(function (card) {
+        card.style.opacity = '1';
+      });
+
       if (isReducedMotion() || typeof window.IntersectionObserver !== 'function') {
         cards.forEach(function (card) {
           revealFindingCard(card, 0);
@@ -2038,20 +2057,19 @@
           var batchIdx = 0;
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-              revealFindingCard(entry.target, batchIdx * 0.07);
+              revealFindingCard(entry.target, batchIdx * 0.06);
               batchIdx += 1;
               if (findingsObserver) findingsObserver.unobserve(entry.target);
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.08 }
       );
 
       cards.forEach(function (card) {
-        card.style.opacity = '0';
         var bar = card.querySelector('.finding-severity-bar');
         if (bar) {
-          bar.style.transform = 'scaleX(0)';
+          bar.style.transform = 'scaleX(1)';
         }
         findingsObserver.observe(card);
       });
