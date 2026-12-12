@@ -1,2 +1,5 @@
 contacts.csv
 .DS_Store
+dist-agency/
+outbox/
+batches/
