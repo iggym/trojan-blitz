@@ -1,7 +1,7 @@
 {
   "deadlineIso": "2026-12-14T23:30:00Z",
   "revenueGoal": 47000,
-  "stripePaymentLink": "REPLACE_WITH_STRIPE_PAYMENT_LINK",
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
   "targets": [
     {
       "slug": "admt-hr-screening",
@@ -41,6 +41,7 @@
       "vertical": "CA AB 1609 & CO Chatbot Safety Act (Jan 1, 2027)",
       "accent": "#0284C7",
       "priceTier": 12000,
+      "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
       "buyoutPrice": 35000,
       "headline": "Jan 1 Conversational AI Disclosure & Escalation Workbench",
       "subhead": "Interactive compliance mapper and disclosure widget builder tailored for enterprise customer-service chatbot platforms.",
@@ -105,6 +106,7 @@
       "vertical": "EU Cyber Resilience Act (CRA) Active Reporting",
       "accent": "#047857",
       "priceTier": 12000,
+      "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
       "buyoutPrice": 35000,
       "headline": "EU CRA Vulnerability & SBOM Exposure Workbench",
       "subhead": "Interactive 24-hour incident reporting readiness scorer and 2027 CRA transition planner for connected-product manufacturers.",
@@ -121,6 +123,7 @@
       "vertical": "CT Data Broker Reg & LA/OK Privacy (Jan 1, 2027)",
       "accent": "#334155",
       "priceTier": 12000,
+      "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
       "buyoutPrice": 32000,
       "headline": "2027 Multi-State Privacy & Data-Broker Scope Bench",
       "subhead": "Interactive threshold calculator and opt-out governance mapper for B2B enrichment, intent-data, and RevOps platforms.",
@@ -137,6 +140,7 @@
       "vertical": "CA AB 1159 Student Data & AI Training Ban",
       "accent": "#2563EB",
       "priceTier": 12000,
+      "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
       "buyoutPrice": 30000,
       "headline": "AB 1159 Student-Data Firewall & District Trust Workbench",
       "subhead": "District-ready compliance proof and AI data-boundary diagnostic built for EdTech vendors selling into California schools.",
@@ -201,6 +205,7 @@
       "vertical": "High-CAC Top-of-Funnel Growth Asset",
       "accent": "#6D28D9",
       "priceTier": 12000,
+      "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
       "buyoutPrice": 47000,
       "headline": "2027 Multi-Framework Audit Cost & Overlap Calculator",
       "subhead": "Turnkey interactive lead magnet unifying SOC 2, ISO 42001, EU AI Act, and FedRAMP CR26 control overlap for B2B growth teams.",
