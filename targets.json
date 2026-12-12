@@ -1,0 +1,247 @@
+{
+  "deadlineIso": "2026-12-14T23:30:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "REPLACE_WITH_STRIPE_PAYMENT_LINK",
+  "targets": [
+    {
+      "slug": "admt-hr-screening",
+      "company": "Archetype 01 — AI Recruiting & Talent Screening SaaS",
+      "vertical": "CA CCPA ADMT & Colorado AI Act (Jan 1, 2027)",
+      "accent": "#4F46E5",
+      "priceTier": 15000,
+      "buyoutPrice": 47000,
+      "headline": "Jan 1 ADMT Notice & Adverse-Decision Compliance Bench",
+      "subhead": "Pre-built pre-decision disclosure, human-review workflow, and buyer readiness calculator engineered for automated hiring platforms.",
+      "defaults": { "seats": 180, "monthlySpend": 55000, "manualHours": 160, "riskExposure": 88 },
+      "findings": [
+        { "severity": "High", "title": "Jan 1, 2027 CA & CO ADMT notice cliff in 20 days", "impact": "Enterprise HR buyers stall Q1 renewals without documented pre-decision notice and human-review opt-out proofs." },
+        { "severity": "Medium", "title": "No interactive customer compliance estimator on pricing page", "impact": "Legal teams spend 3-4 weeks emailing sales for Colorado/California ADMT scope answers." },
+        { "severity": "Quick Win", "title": "Zero-backend ADMT Readiness & Notice Generator", "impact": "White-label embed deploys on your docs subdomain in 10 minutes with full IP ownership." }
+      ]
+    },
+    {
+      "slug": "art50-genai-media",
+      "company": "Archetype 02 — B2B GenAI Video, Audio & Image Platforms",
+      "vertical": "EU AI Act Art. 50(2) & CA Latent Provenance",
+      "accent": "#635BFF",
+      "priceTier": 15000,
+      "buyoutPrice": 45000,
+      "headline": "Article 50(2) & Synthetic Media Provenance Audit Bench",
+      "subhead": "Client-side marking verification, C2PA/latent provenance readiness scorer, and enterprise trust artifact for generative media vendors.",
+      "defaults": { "seats": 140, "monthlySpend": 72000, "manualHours": 130, "riskExposure": 92 },
+      "findings": [
+        { "severity": "High", "title": "EU Art. 50(2) marking grace period expired Dec 2, 2026", "impact": "Unmarked synthetic outputs expose EU enterprise accounts to active AI Office enforcement." },
+        { "severity": "Medium", "title": "CA latent disclosure mandates start Jan 1, 2027", "impact": "Ad agencies and media buyers require instant provenance inspection proof before signing annual deals." },
+        { "severity": "Quick Win", "title": "Embeddable Synthetic Marking & Risk Audit Tool", "impact": "Turns regulatory anxiety into a self-serve enterprise trust portal before Monday close." }
+      ]
+    },
+    {
+      "slug": "ab1609-cx-agents",
+      "company": "Archetype 03 — AI Customer Support & Conversational SaaS",
+      "vertical": "CA AB 1609 & CO Chatbot Safety Act (Jan 1, 2027)",
+      "accent": "#0284C7",
+      "priceTier": 12000,
+      "buyoutPrice": 35000,
+      "headline": "Jan 1 Conversational AI Disclosure & Escalation Workbench",
+      "subhead": "Interactive compliance mapper and disclosure widget builder tailored for enterprise customer-service chatbot platforms.",
+      "defaults": { "seats": 220, "monthlySpend": 48000, "manualHours": 125, "riskExposure": 84 },
+      "findings": [
+        { "severity": "High", "title": "CA AB 1609 & NY/CO chatbot rules bind Jan 1, 2027", "impact": "Retail and SaaS deployers face statutory liability without automated disclosure and minor-safety checks." },
+        { "severity": "Medium", "title": "Solutions Engineers manually scoping state-by-state disclosures", "impact": "Burns 120+ SE hours/month answering repetitive multi-state compliance RFPs." },
+        { "severity": "Quick Win", "title": "Interactive 50-State Chatbot Compliance & ROI Calculator", "impact": "Captures qualified VP Support leads while accelerating active Q4 enterprise closes." }
+      ]
+    },
+    {
+      "slug": "fedramp-cr26-govcloud",
+      "company": "Archetype 04 — FedRAMP Rev5 & GovCloud B2B SaaS",
+      "vertical": "Mandatory FedRAMP CR26 Transition (Jan 1, 2027)",
+      "accent": "#1D4ED8",
+      "priceTier": 15000,
+      "buyoutPrice": 47000,
+      "headline": "FedRAMP CR26 Gap & Rev5 Transition Readiness Bench",
+      "subhead": "Executive transition calculator and audit-timeline workbench built for cloud vendors entering the mandatory Jan 1 CR26 window.",
+      "defaults": { "seats": 300, "monthlySpend": 110000, "manualHours": 210, "riskExposure": 86 },
+      "findings": [
+        { "severity": "High", "title": "Mandatory FedRAMP CR26 takes effect Jan 1, 2027", "impact": "Rev5 providers face hard certification risk if CR26 evidence pipelines slip past grace milestones." },
+        { "severity": "Medium", "title": "Public federal buyers demand transparent CR26 roadmaps", "impact": "Static security whitepapers slow agency ATO reviews by 4-8 weeks." },
+        { "severity": "Quick Win", "title": "Standalone CR26 Readiness & Control-Delta Workbench", "impact": "Zero-backend single HTML artifact ready for agency briefings and public trust centers." }
+      ]
+    },
+    {
+      "slug": "pqc-eu-fintech",
+      "company": "Archetype 05 — EU Cloud, Payments & Critical Infra Vendors",
+      "vertical": "EU PQC Inventory (End-2026) & NIST IR 8547",
+      "accent": "#0F766E",
+      "priceTier": 15000,
+      "buyoutPrice": 42000,
+      "headline": "Post-Quantum Cryptography Inventory & TLS Readiness Bench",
+      "subhead": "Interactive NIST IR 8547 & EU NIS Cooperation Group migration estimator skinned for enterprise security and infrastructure vendors.",
+      "defaults": { "seats": 260, "monthlySpend": 85000, "manualHours": 145, "riskExposure": 79 },
+      "findings": [
+        { "severity": "High", "title": "EU PQC inventory & pilot deadline hits Dec 31, 2026", "impact": "European bank and telecom CISOs are asking every vendor for cryptographic inventory status now." },
+        { "severity": "Medium", "title": "NIST IR 8547 finalized Oct 2026 + FAR PQC rule due Dec 2026", "impact": "Legacy RSA/ECC endpoints lack a buyer-facing migration timeline." },
+        { "severity": "Quick Win", "title": "Client-Side PQC Exposure & Hybrid TLS Migration Scorer", "impact": "Instant top-of-funnel CISO lead magnet and enterprise RFP accelerator." }
+      ]
+    },
+    {
+      "slug": "nydfs-500-finops",
+      "company": "Archetype 06 — NY-Regulated Fintech & InsurTech Platforms",
+      "vertical": "NYDFS 23 NYCRR 500 CY2026 Certification",
+      "accent": "#1E3A8A",
+      "priceTier": 15000,
+      "buyoutPrice": 38000,
+      "headline": "NYDFS Part 500 CY2026 Evidence & MFA Audit Workbench",
+      "subhead": "Pre-built compliance scoring and executive gap calculator covering full-year 2026 MFA and asset-inventory obligations ahead of April 15 filing.",
+      "defaults": { "seats": 190, "monthlySpend": 68000, "manualHours": 175, "riskExposure": 85 },
+      "findings": [
+        { "severity": "High", "title": "First full-year MFA & asset-inventory filing covers CY2026", "impact": "CISO sign-off requires consolidated evidence collection starting Jan 2, 2027." },
+        { "severity": "Medium", "title": "Manual spreadsheet tracking across subsidiary entities", "impact": "Consumes 170+ compliance engineering hours during Q1 audit crunch." },
+        { "severity": "Quick Win", "title": "Zero-Server NYDFS Part 500 Self-Assessment & Board Pack", "impact": "Runs 100% locally in browser—zero sensitive audit data leaves the customer's machine." }
+      ]
+    },
+    {
+      "slug": "cra-iot-connected",
+      "company": "Archetype 07 — Industrial IoT & Connected Hardware SaaS",
+      "vertical": "EU Cyber Resilience Act (CRA) Active Reporting",
+      "accent": "#047857",
+      "priceTier": 12000,
+      "buyoutPrice": 35000,
+      "headline": "EU CRA Vulnerability & SBOM Exposure Workbench",
+      "subhead": "Interactive 24-hour incident reporting readiness scorer and 2027 CRA transition planner for connected-product manufacturers.",
+      "defaults": { "seats": 210, "monthlySpend": 74000, "manualHours": 150, "riskExposure": 81 },
+      "findings": [
+        { "severity": "High", "title": "CRA active vulnerability reporting live since Sept 11, 2026", "impact": "Hardware-plus-SaaS vendors risk non-compliance penalties across EU distribution channels." },
+        { "severity": "Medium", "title": "Full CRA application countdown hits 12 months on Dec 11, 2026", "impact": "Product security budgets for 2027 are being locked this week without automated SBOM ROI models." },
+        { "severity": "Quick Win", "title": "Interactive CRA Readiness & Penalty-Exposure Estimator", "impact": "Turns complex EU directive mapping into a 90-second executive diagnostic." }
+      ]
+    },
+    {
+      "slug": "state-privacy-databroker",
+      "company": "Archetype 08 — B2B Data Enrichment & Intent Vendors",
+      "vertical": "CT Data Broker Reg & LA/OK Privacy (Jan 1, 2027)",
+      "accent": "#334155",
+      "priceTier": 12000,
+      "buyoutPrice": 32000,
+      "headline": "2027 Multi-State Privacy & Data-Broker Scope Bench",
+      "subhead": "Interactive threshold calculator and opt-out governance mapper for B2B enrichment, intent-data, and RevOps platforms.",
+      "defaults": { "seats": 110, "monthlySpend": 42000, "manualHours": 115, "riskExposure": 77 },
+      "findings": [
+        { "severity": "High", "title": "CT Data Broker & LA/OK privacy statutes bind Jan 1, 2027", "impact": "Enterprise RevOps buyers are auditing third-party data suppliers before Q1 renewals." },
+        { "severity": "Medium", "title": "Outdated static DPA pages fail modern procurement checks", "impact": "Adds 2-3 weeks of redlines to mid-market SaaS contracts." },
+        { "severity": "Quick Win", "title": "Embeddable 2027 State Privacy Threshold & DPA Scorer", "impact": "Deploys on your trust center today with zero backend maintenance." }
+      ]
+    },
+    {
+      "slug": "edtech-ab1159-guard",
+      "company": "Archetype 09 — K-12 & Higher-Ed AI Tutoring Platforms",
+      "vertical": "CA AB 1159 Student Data & AI Training Ban",
+      "accent": "#2563EB",
+      "priceTier": 12000,
+      "buyoutPrice": 30000,
+      "headline": "AB 1159 Student-Data Firewall & District Trust Workbench",
+      "subhead": "District-ready compliance proof and AI data-boundary diagnostic built for EdTech vendors selling into California schools.",
+      "defaults": { "seats": 95, "monthlySpend": 38000, "manualHours": 100, "riskExposure": 89 },
+      "findings": [
+        { "severity": "High", "title": "CA AB 1159 K-12 AI training ban starts Jan 1, 2027", "impact": "School district superintendents are freezing AI vendor renewals without explicit non-training proof." },
+        { "severity": "Medium", "title": "Higher-ed compliance wave follows July 1, 2027", "impact": "Sales teams lack an interactive data-lineage artifact for district IT reviews." },
+        { "severity": "Quick Win", "title": "Interactive District AI Governance & AB 1159 Proof Kit", "impact": "Unblocks stalled January school-district procurement cycles immediately." }
+      ]
+    },
+    {
+      "slug": "admt-lending-fintech",
+      "company": "Archetype 10 — AI Credit Underwriting & Lending Platforms",
+      "vertical": "CA/CO ADMT Significant-Decision Compliance",
+      "accent": "#0369A1",
+      "priceTier": 15000,
+      "buyoutPrice": 47000,
+      "headline": "Automated Underwriting ADMT & Risk-Assessment Bench",
+      "subhead": "Interactive pre-decision disclosure simulator and adverse-action audit calculator for AI-driven lending and insurance platforms.",
+      "defaults": { "seats": 160, "monthlySpend": 92000, "manualHours": 185, "riskExposure": 91 },
+      "findings": [
+        { "severity": "High", "title": "Significant-decision ADMT obligations trigger Jan 1, 2027", "impact": "Automated credit, housing, and insurance models face immediate opt-out and explainability mandates." },
+        { "severity": "Medium", "title": "Bank partner compliance audits require live model-governance proof", "impact": "Sponsor-bank reviews delay new product launches by 60-90 days." },
+        { "severity": "Quick Win", "title": "Zero-Backend ADMT Governance & Impact Calculator", "impact": "Ready for sponsor-bank diligence rooms and executive board decks Monday morning." }
+      ]
+    },
+    {
+      "slug": "gpu-inference-finops",
+      "company": "Archetype 11 — LLM Inference & GPU Cloud Platforms",
+      "vertical": "High-CAC Pipeline / GPU Cost Optimization",
+      "accent": "#4338CA",
+      "priceTier": 15000,
+      "buyoutPrice": 45000,
+      "headline": "Interactive Token & GPU Idle-Waste Recovery Simulator",
+      "subhead": "High-converting pricing-page calculator that quantifies real-time inference savings across frontier and open-weight clusters.",
+      "defaults": { "seats": 130, "monthlySpend": 125000, "manualHours": 140, "riskExposure": 74 },
+      "findings": [
+        { "severity": "High", "title": "Paid LinkedIn/Search clicks bounce off static pricing tiers", "impact": "Burning $60k+/mo in paid CAC without letting CTOs model their own token/GPU burn." },
+        { "severity": "Medium", "title": "Solutions Engineers build one-off spreadsheets for every prospect", "impact": "140+ SE hours/month lost to unqualified sizing calls." },
+        { "severity": "Quick Win", "title": "Drop-In Interactive Inference TCO & Break-Even Tool", "impact": "Replaces 2 months of internal frontend sprint time; exclusive IP buyout available Monday." }
+      ]
+    },
+    {
+      "slug": "mcp-agent-security",
+      "company": "Archetype 12 — AI Agent Security & MCP Gateway Startups",
+      "vertical": "Agentic Governance / Tool-Call Risk",
+      "accent": "#0D9488",
+      "priceTier": 15000,
+      "buyoutPrice": 40000,
+      "headline": "Enterprise MCP & Autonomous Agent Blast-Radius Scorer",
+      "subhead": "Interactive shadow-agent and tool-permission exposure workbench engineered to convert visiting CISOs into pipeline.",
+      "defaults": { "seats": 150, "monthlySpend": 64000, "manualHours": 135, "riskExposure": 83 },
+      "findings": [
+        { "severity": "High", "title": "Enterprise CISOs cannot quantify shadow MCP/agent tool risk", "impact": "Buyers delay security spend because threat surface feels abstract on marketing pages." },
+        { "severity": "Medium", "title": "Zero interactive self-assessment on homepage or docs", "impact": "High-intent security architects leave without booking a PoC." },
+        { "severity": "Quick Win", "title": "White-Label Agent Permission & Blast-Radius Simulator", "impact": "Fully client-side, instant Cloudflare Pages deploy, zero infra cost." }
+      ]
+    },
+    {
+      "slug": "grc-compliance-auto",
+      "company": "Archetype 13 — Compliance Automation & Trust-Center SaaS",
+      "vertical": "High-CAC Top-of-Funnel Growth Asset",
+      "accent": "#6D28D9",
+      "priceTier": 12000,
+      "buyoutPrice": 47000,
+      "headline": "2027 Multi-Framework Audit Cost & Overlap Calculator",
+      "subhead": "Turnkey interactive lead magnet unifying SOC 2, ISO 42001, EU AI Act, and FedRAMP CR26 control overlap for B2B growth teams.",
+      "defaults": { "seats": 240, "monthlySpend": 88000, "manualHours": 190, "riskExposure": 71 },
+      "findings": [
+        { "severity": "High", "title": "Brutal $45+ CPC on compliance keywords with flat conversion", "impact": "Static landing pages underperform interactive ROI/overlap tools by 2-3x." },
+        { "severity": "Medium", "title": "Product engineering backlog blocks marketing interactive builds", "impact": "Growth team waits 2 quarters for simple web utilities." },
+        { "severity": "Quick Win", "title": "Turnkey 2027 Compliance Overlap Engine (Full Source IP)", "impact": "Live in your brand palette by Monday afternoon with zero engineering lift." }
+      ]
+    },
+    {
+      "slug": "observability-log-tco",
+      "company": "Archetype 14 — Cloud Observability & Telemetry Vendors",
+      "vertical": "Competitor Displacement & Bill-Shock Conversion",
+      "accent": "#0E7490",
+      "priceTier": 15000,
+      "buyoutPrice": 42000,
+      "headline": "Telemetry Cardinality & Datadog-Displacement TCO Bench",
+      "subhead": "Interactive ingestion-volume and custom-metric bill-shock simulator built to win enterprise observability rip-and-replace deals.",
+      "defaults": { "seats": 175, "monthlySpend": 140000, "manualHours": 120, "riskExposure": 76 },
+      "findings": [
+        { "severity": "High", "title": "VP Eng prospects fear unpredictable custom-metric overages", "impact": "Lack of transparent self-serve TCO modeling stalls competitive displacements." },
+        { "severity": "Medium", "title": "Competitor comparison pages are static marketing matrices", "impact": "Engineers distrust claims without manipulable live math." },
+        { "severity": "Quick Win", "title": "Interactive Telemetry Cost & Cardinality Simulator", "impact": "Exports instant CFO-ready savings briefs directly from your pricing page." }
+      ]
+    },
+    {
+      "slug": "nhi-identity-sec",
+      "company": "Archetype 15 — Non-Human Identity (NHI) & Secrets Platforms",
+      "vertical": "CISO Pipeline / API Key & Service-Account Sprawl",
+      "accent": "#155E75",
+      "priceTier": 15000,
+      "buyoutPrice": 40000,
+      "headline": "Non-Human Identity & Stale-Secret Exposure Workbench",
+      "subhead": "Interactive service-account sprawl and breach-cost calculator skinned for high-growth identity security vendors.",
+      "defaults": { "seats": 200, "monthlySpend": 78000, "manualHours": 155, "riskExposure": 82 },
+      "findings": [
+        { "severity": "High", "title": "AI agents multiply API tokens & service accounts 10x", "impact": "CISOs need immediate board-level math to justify Q1 NHI budget." },
+        { "severity": "Medium", "title": "SDR outbound relies on generic PDF whitepapers", "impact": "Cold outreach reply rates sit under 1.5% without interactive hooks." },
+        { "severity": "Quick Win", "title": "Bespoke NHI Exposure & Rotation-ROI Interactive Tool", "impact": "Arms SDRs and website traffic with a live executive calculator Monday morning." }
+      ]
+    }
+  ]
+}
