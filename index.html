@@ -10,14 +10,21 @@
       --brand-accent: #635BFF;
       --surface-primary: #FFFFFF;
       --surface-subtle: #F7F8FA;
+      --glass-bg: rgba(255, 255, 255, 0.86);
+      --glass-bg-strong: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(255, 255, 255, 0.78);
       --ink-primary: #0A2540;
       --ink-muted: #4B5563;
       --ink-soft: #6B7280;
       --border-hairline: #E5E7EB;
       --border-strong: #D1D5DB;
+      --emerald-ink: #0F766E;
+      --emerald-ring: #10B981;
+      --amber-ink: #D97706;
+      --crimson-ink: #DC2626;
       --shadow-xs: 0 1px 2px rgba(10, 37, 64, 0.04);
-      --shadow-sm: 0 1px 3px rgba(10, 37, 64, 0.05), 0 6px 16px rgba(10, 37, 64, 0.04);
-      --shadow-md: 0 4px 12px rgba(10, 37, 64, 0.06), 0 16px 36px rgba(10, 37, 64, 0.07);
+      --shadow-sm: 0 1px 3px rgba(10, 37, 64, 0.05), 0 8px 24px rgba(10, 37, 64, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --shadow-md: 0 6px 16px rgba(10, 37, 64, 0.07), 0 20px 44px rgba(10, 37, 64, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
@@ -32,6 +39,8 @@
     html {
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
     }
 
     body {
@@ -43,7 +52,9 @@
       background-color: var(--surface-subtle);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      max-width: 100%;
       overflow-x: hidden;
+      position: relative;
     }
 
     [hidden] {
@@ -52,6 +63,75 @@
 
     .tabular-nums {
       font-variant-numeric: tabular-nums;
+    }
+
+    /* Full-Screen Fixed Photorealistic Backdrop Stage */
+    #bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      --px: 0px;
+      --py: 0px;
+      background:
+        radial-gradient(1100px 720px at 12% 8%, color-mix(in srgb, var(--brand-accent) 10%, #F8FAFC) 0%, transparent 62%),
+        radial-gradient(900px 640px at 88% 18%, rgba(14, 165, 233, 0.09) 0%, transparent 58%),
+        linear-gradient(145deg, #F8FAFC 0%, #EFF3F9 52%, #F3F5FA 100%);
+    }
+
+    .bg-photo {
+      position: absolute;
+      inset: -3.5%;
+      width: 107%;
+      height: 107%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 1;
+      opacity: 1;
+      translate: var(--px, 0px) var(--py, 0px);
+      transform-origin: center center;
+      animation: ken-burns 24s ease-in-out infinite;
+      transition: opacity 0.6s ease;
+      will-change: transform, translate;
+    }
+
+    .bg-photo.is-hidden,
+    .bg-photo[data-loaded="false"] {
+      opacity: 0;
+    }
+
+    .bg-canvas {
+      position: absolute;
+      inset: -3.5%;
+      width: 107%;
+      height: 107%;
+      display: block;
+      z-index: 2;
+      translate: var(--px, 0px) var(--py, 0px);
+      will-change: translate;
+    }
+
+    .bg-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        radial-gradient(1200px 700px at 50% -8%, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.28) 54%, rgba(247, 248, 250, 0.56) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(247, 248, 250, 0.58) 100%);
+    }
+
+    @keyframes ken-burns {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.06);
+      }
+      100% {
+        transform: scale(1);
+      }
     }
 
     .container {
@@ -63,13 +143,14 @@
 
     /* Top Executive Bar */
     .topbar {
-      background: var(--surface-primary);
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.78);
       position: sticky;
       top: 0;
       z-index: 30;
-      backdrop-filter: blur(10px);
-      background-color: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.75), 0 4px 18px rgba(10, 37, 64, 0.04);
     }
 
     .topbar-inner {
@@ -102,7 +183,7 @@
       font-weight: 700;
       font-size: 14px;
       letter-spacing: -0.02em;
-      box-shadow: 0 2px 6px rgba(10, 37, 64, 0.12);
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-accent) 32%, rgba(10, 37, 64, 0.14));
     }
 
     #brand-name {
@@ -123,16 +204,21 @@
       line-height: 1.3;
       color: var(--brand-accent);
       background-color: #EEF2FF;
-      background-color: color-mix(in srgb, var(--brand-accent) 10%, white);
+      background-color: color-mix(in srgb, var(--brand-accent) 10%, rgba(255, 255, 255, 0.92));
       border: 1px solid #E0E7FF;
-      border-color: color-mix(in srgb, var(--brand-accent) 22%, white);
+      border-color: color-mix(in srgb, var(--brand-accent) 22%, rgba(255, 255, 255, 0.9));
       max-width: 100%;
     }
 
     /* Hero Section */
     .hero {
-      background: var(--surface-primary);
-      border-bottom: 1px solid var(--border-hairline);
+      position: relative;
+      z-index: 1;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.8);
+      box-shadow: inset 0 1px 0 var(--glass-border), 0 8px 28px rgba(10, 37, 64, 0.04);
       padding: 48px 0 44px;
     }
 
@@ -168,9 +254,9 @@
       flex-wrap: wrap;
       gap: 10px 24px;
       padding-top: 20px;
-      border-top: 1px solid var(--border-hairline);
+      border-top: 1px solid rgba(229, 231, 235, 0.8);
       font-size: 13px;
-      color: var(--ink-soft);
+      color: var(--ink-muted);
       font-weight: 500;
     }
 
@@ -189,10 +275,12 @@
 
     /* Main Content Sections */
     .main-content {
+      position: relative;
+      z-index: 1;
       padding: 36px 0 64px;
       display: flex;
       flex-direction: column;
-      gap: 36px;
+      gap: 28px;
     }
 
     .section-header {
@@ -218,6 +306,44 @@
       color: var(--ink-muted);
     }
 
+    /* Tactile Specular Glass Sheen */
+    .sheen-card {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .sheen-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 2;
+      background: radial-gradient(
+        360px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.56) 0%,
+        color-mix(in srgb, var(--brand-accent) 9%, transparent) 38%,
+        transparent 72%
+      );
+      transition: opacity 0.24s ease;
+    }
+
+    .sheen-card:hover::after {
+      opacity: 1;
+    }
+
+    .btn-primary.sheen-card::after {
+      background: radial-gradient(
+        180px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.08) 45%,
+        transparent 72%
+      );
+    }
+
     /* Workbench Grid */
     .workbench-grid {
       display: grid;
@@ -227,8 +353,10 @@
     }
 
     .card {
-      background: var(--surface-primary);
-      border: 1px solid var(--border-hairline);
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(229, 231, 235, 0.85);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-sm);
     }
@@ -244,7 +372,7 @@
       gap: 12px;
       padding-bottom: 18px;
       margin-bottom: 20px;
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.85);
       flex-wrap: wrap;
     }
 
@@ -258,19 +386,19 @@
 
     .inputs-card-hint {
       font-size: 12.5px;
-      color: var(--ink-soft);
+      color: var(--ink-muted);
     }
 
     #diagnostic-inputs {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
 
     .slider-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .slider-header {
@@ -287,21 +415,56 @@
     }
 
     .slider-readout {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--brand-accent);
       background-color: #EEF2FF;
-      background-color: color-mix(in srgb, var(--brand-accent) 9%, white);
+      background-color: color-mix(in srgb, var(--brand-accent) 10%, rgba(255, 255, 255, 0.92));
       padding: 3px 10px;
       border-radius: 6px;
       white-space: nowrap;
     }
 
     .slider-track-wrap {
-      min-height: 44px;
+      position: relative;
+      min-height: 50px;
+      padding-top: 20px;
       display: flex;
       align-items: center;
+    }
+
+    .slider-pill {
+      position: absolute;
+      top: 0;
+      left: clamp(28px, var(--slider-pct, 50%), calc(100% - 28px));
+      transform: translateX(-50%) scale(0.94);
+      transform-origin: bottom center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: #FFFFFF;
+      background: var(--ink-primary);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 3px 10px rgba(10, 37, 64, 0.16);
+      pointer-events: none;
+      opacity: 0.9;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.16s ease, background-color 0.16s ease, box-shadow 0.18s ease;
+      z-index: 3;
+    }
+
+    .slider-pill.is-dragging,
+    .slider-track-wrap.is-dragging .slider-pill,
+    input[type="range"][data-metric]:active ~ .slider-pill,
+    input[type="range"][data-metric]:focus-visible ~ .slider-pill {
+      opacity: 1;
+      background: var(--brand-accent);
+      transform: translateX(-50%) translateY(-3px) scale(1.1);
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--brand-accent) 32%, rgba(10, 37, 64, 0.18));
     }
 
     input[type="range"][data-metric] {
@@ -315,6 +478,8 @@
       cursor: pointer;
       margin: 0;
       touch-action: pan-y;
+      position: relative;
+      z-index: 2;
     }
 
     input[type="range"][data-metric]::-webkit-slider-runnable-track {
@@ -332,9 +497,9 @@
       border-radius: 50%;
       background: #FFFFFF;
       border: 2.5px solid var(--brand-accent);
-      box-shadow: 0 1px 4px rgba(10, 37, 64, 0.18);
+      box-shadow: 0 1px 4px rgba(10, 37, 64, 0.2);
       cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
     }
 
     input[type="range"][data-metric]::-moz-range-track {
@@ -349,30 +514,31 @@
       border-radius: 50%;
       background: #FFFFFF;
       border: 2.5px solid var(--brand-accent);
-      box-shadow: 0 1px 4px rgba(10, 37, 64, 0.18);
+      box-shadow: 0 1px 4px rgba(10, 37, 64, 0.2);
       cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
     }
 
     input[type="range"][data-metric]:hover::-webkit-slider-thumb,
-    input[type="range"][data-metric]:focus-visible::-webkit-slider-thumb {
-      transform: scale(1.1);
-      box-shadow: 0 0 0 5px rgba(99, 91, 255, 0.14), 0 2px 6px rgba(10, 37, 64, 0.22);
-      box-shadow: 0 0 0 5px color-mix(in srgb, var(--brand-accent) 18%, transparent), 0 2px 6px rgba(10, 37, 64, 0.22);
+    input[type="range"][data-metric]:focus-visible::-webkit-slider-thumb,
+    input[type="range"][data-metric]:active::-webkit-slider-thumb {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--brand-accent) 18%, transparent), 0 2px 8px rgba(10, 37, 64, 0.24);
     }
 
-    input[type="range"][data-metric]:focus-visible::-moz-range-thumb {
-      transform: scale(1.1);
-      box-shadow: 0 0 0 5px rgba(99, 91, 255, 0.14), 0 2px 6px rgba(10, 37, 64, 0.22);
+    input[type="range"][data-metric]:focus-visible::-moz-range-thumb,
+    input[type="range"][data-metric]:active::-moz-range-thumb {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--brand-accent) 18%, transparent), 0 2px 8px rgba(10, 37, 64, 0.24);
     }
 
     .slider-bounds {
       display: flex;
       justify-content: space-between;
       font-size: 12px;
-      color: var(--ink-soft);
+      color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
-      margin-top: -6px;
+      margin-top: -2px;
     }
 
     /* Live KPI Strip */
@@ -380,6 +546,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      min-width: 0;
     }
 
     .kpi-grid {
@@ -389,8 +556,10 @@
     }
 
     .kpi-card {
-      background: var(--surface-primary);
-      border: 1px solid var(--border-hairline);
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(229, 231, 235, 0.85);
       border-radius: var(--radius-lg);
       padding: 22px;
       box-shadow: var(--shadow-sm);
@@ -398,7 +567,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .kpi-card:hover {
@@ -407,10 +576,30 @@
     }
 
     .kpi-card-featured {
-      background-color: #FAFAFF;
-      background-color: color-mix(in srgb, var(--brand-accent) 4%, white);
-      border-color: #E0E7FF;
-      border-color: color-mix(in srgb, var(--brand-accent) 22%, #E5E7EB);
+      background-color: color-mix(in srgb, var(--brand-accent) 5%, rgba(255, 255, 255, 0.88));
+      border-color: color-mix(in srgb, var(--brand-accent) 24%, rgba(229, 231, 235, 0.9));
+    }
+
+    .kpi-card.is-fast-payback {
+      border-color: rgba(16, 185, 129, 0.6);
+      background-color: color-mix(in srgb, #10B981 5%, rgba(255, 255, 255, 0.88));
+      animation: emerald-pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    .kpi-card.is-fast-payback .kpi-value {
+      color: var(--emerald-ink);
+    }
+
+    @keyframes emerald-pulse-ring {
+      0% {
+        box-shadow: var(--shadow-sm), 0 0 0 0 rgba(16, 185, 129, 0.36);
+      }
+      70% {
+        box-shadow: var(--shadow-sm), 0 0 0 8px rgba(16, 185, 129, 0);
+      }
+      100% {
+        box-shadow: var(--shadow-sm), 0 0 0 0 rgba(16, 185, 129, 0);
+      }
     }
 
     .kpi-label {
@@ -437,13 +626,16 @@
     .kpi-caption {
       font-size: 12.5px;
       line-height: 1.45;
-      color: var(--ink-soft);
+      color: var(--ink-muted);
     }
 
     .methodology-note {
-      background: var(--surface-primary);
-      border: 1px solid var(--border-hairline);
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(229, 231, 235, 0.85);
       border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs), inset 0 1px 0 var(--glass-border);
       padding: 16px 20px;
       font-size: 13px;
       line-height: 1.55;
@@ -461,6 +653,437 @@
       margin-top: 2px;
     }
 
+    /* Live Signal-Flow Motion Graphic Connector */
+    .signal-flow-wrap {
+      width: 100%;
+      margin: -10px 0 -10px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .signal-flow-connector {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: 54px;
+      --signal-duration: 2.2s;
+      overflow: visible;
+    }
+
+    .signal-rail-path {
+      fill: none;
+      stroke: rgba(10, 37, 64, 0.11);
+      stroke-width: 1.5;
+    }
+
+    .signal-pulse-path {
+      fill: none;
+      stroke: var(--brand-accent);
+      stroke-width: 2.25;
+      stroke-linecap: round;
+      stroke-dasharray: 26 160;
+      stroke-dashoffset: 186;
+      opacity: 0.85;
+      animation: signal-flow var(--signal-duration, 2.2s) linear infinite;
+      will-change: stroke-dashoffset;
+    }
+
+    .signal-pulse-path.is-delayed {
+      animation-delay: calc(var(--signal-duration, 2.2s) * -0.35);
+      opacity: 0.65;
+    }
+
+    .signal-pulse-path.is-delayed-2 {
+      animation-delay: calc(var(--signal-duration, 2.2s) * -0.68);
+      opacity: 0.72;
+    }
+
+    .signal-node-dot {
+      fill: #FFFFFF;
+      stroke: var(--brand-accent);
+      stroke-width: 2;
+    }
+
+    @keyframes signal-flow {
+      from {
+        stroke-dashoffset: 186;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Bento Data Visualization Deck */
+    .viz-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .viz-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .viz-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(229, 231, 235, 0.88);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .viz-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .viz-card-wide {
+      grid-column: span 2;
+    }
+
+    .viz-card-full {
+      grid-column: 1 / -1;
+    }
+
+    .viz-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px 18px;
+      flex-wrap: wrap;
+    }
+
+    .viz-card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .viz-card-subtitle {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .viz-legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .viz-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .viz-legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .viz-dot-waste {
+      background: var(--crimson-ink);
+    }
+
+    .viz-dot-recovery {
+      background: var(--brand-accent);
+    }
+
+    .viz-dot-cliff {
+      background: var(--emerald-ink);
+    }
+
+    .viz-canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .viz-trajectory-wrap {
+      min-height: 240px;
+    }
+
+    .viz-gauge-wrap {
+      min-height: 220px;
+      align-items: center;
+    }
+
+    .viz-waterfall-wrap {
+      min-height: 148px;
+    }
+
+    .viz-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .viz-trajectory-svg {
+      aspect-ratio: 680 / 260;
+      max-height: 280px;
+      touch-action: pan-y;
+    }
+
+    .viz-gauge-svg {
+      max-width: 280px;
+      aspect-ratio: 280 / 186;
+    }
+
+    /* Trajectory Chart SVG primitives */
+    .viz-gridline {
+      stroke: rgba(10, 37, 64, 0.08);
+      stroke-width: 1;
+      stroke-dasharray: 3 4;
+    }
+
+    .viz-axis-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .viz-curve-waste {
+      fill: none;
+      stroke: var(--crimson-ink);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .viz-curve-recovery {
+      fill: none;
+      stroke: var(--brand-accent);
+      stroke-width: 2.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .viz-area-waste,
+    .viz-area-recovery {
+      pointer-events: none;
+    }
+
+    .viz-milestone-line {
+      stroke: var(--emerald-ink);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 4;
+      opacity: 0.75;
+    }
+
+    .viz-crosshair {
+      stroke: rgba(10, 37, 64, 0.35);
+      stroke-width: 1.25;
+      stroke-dasharray: 3 3;
+      pointer-events: none;
+    }
+
+    .viz-beacon {
+      fill: var(--emerald-ink);
+      stroke: #FFFFFF;
+      stroke-width: 2;
+    }
+
+    .viz-beacon-ring {
+      fill: rgba(16, 185, 129, 0.22);
+      stroke: rgba(16, 185, 129, 0.65);
+      stroke-width: 1.25;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: beacon-pulse 2.2s ease-out infinite;
+    }
+
+    @keyframes beacon-pulse {
+      0% {
+        transform: scale(0.75);
+        opacity: 0.95;
+      }
+      70% {
+        transform: scale(1.9);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.9);
+        opacity: 0;
+      }
+    }
+
+    /* Floating Glass Viz Tooltip */
+    .viz-tooltip {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      z-index: 12;
+      pointer-events: none;
+      min-width: 184px;
+      max-width: 240px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      box-shadow: 0 10px 26px rgba(10, 37, 64, 0.14);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.08s ease-out, opacity 0.12s ease;
+    }
+
+    /* Radial Risk Gauge primitives */
+    .gauge-track {
+      fill: none;
+      stroke: rgba(10, 37, 64, 0.09);
+      stroke-width: 16;
+      stroke-linecap: round;
+    }
+
+    .gauge-arc {
+      fill: none;
+      stroke: var(--crimson-ink);
+      stroke-width: 16;
+      stroke-linecap: round;
+      transition: stroke 0.25s ease;
+    }
+
+    .gauge-tick {
+      stroke: rgba(10, 37, 64, 0.24);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+    }
+
+    .gauge-needle line {
+      stroke: var(--ink-primary);
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+
+    .gauge-hub {
+      fill: #FFFFFF;
+      stroke: var(--ink-primary);
+      stroke-width: 3;
+    }
+
+    .gauge-score {
+      font-family: var(--font-sans);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      fill: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gauge-status {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      fill: var(--ink-muted);
+    }
+
+    /* ROI Waterfall Bars */
+    .viz-roi-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--emerald-ink);
+      background: rgba(236, 253, 245, 0.92);
+      border: 1px solid rgba(167, 243, 208, 0.95);
+      white-space: nowrap;
+    }
+
+    .waterfall-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .waterfall-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .waterfall-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .waterfall-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .waterfall-value {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .waterfall-track {
+      position: relative;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(10, 37, 64, 0.07);
+      overflow: hidden;
+    }
+
+    .waterfall-bar {
+      height: 100%;
+      min-width: 8px;
+      border-radius: 999px;
+      transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .waterfall-bar-cost {
+      background: linear-gradient(90deg, #4B5563 0%, #0A2540 100%);
+    }
+
+    .waterfall-bar-recovery {
+      background: linear-gradient(90deg, color-mix(in srgb, var(--brand-accent) 78%, white) 0%, var(--brand-accent) 100%);
+    }
+
+    .waterfall-bar-annual {
+      background: linear-gradient(90deg, #10B981 0%, #0F766E 100%);
+    }
+
     /* Findings & Remediation Roadmap */
     #findings-list {
       display: grid;
@@ -469,11 +1092,13 @@
     }
 
     .finding-card {
-      background: var(--surface-primary);
-      border: 1px solid var(--border-hairline);
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(229, 231, 235, 0.88);
       border-radius: var(--radius-lg);
       padding: 22px 24px;
-      box-shadow: var(--shadow-xs);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -536,12 +1161,54 @@
       font-size: 0.90625rem;
       line-height: 1.55;
       color: var(--ink-muted);
+      flex: 1;
+    }
+
+    .finding-severity-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(10, 37, 64, 0.08);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .finding-severity-bar {
+      height: 100%;
+      width: 55%;
+      border-radius: 999px;
+      background: var(--brand-accent);
+      transform-origin: left center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .finding-badge.severity-high ~ .finding-severity-track .finding-severity-bar,
+    .severity-high .finding-severity-bar,
+    .finding-severity-bar.severity-high {
+      width: 92%;
+      background: linear-gradient(90deg, #EF4444 0%, #DC2626 100%);
+    }
+
+    .finding-badge.severity-medium ~ .finding-severity-track .finding-severity-bar,
+    .severity-medium .finding-severity-bar,
+    .finding-severity-bar.severity-medium {
+      width: 64%;
+      background: linear-gradient(90deg, #F59E0B 0%, #D97706 100%);
+    }
+
+    .finding-badge.severity-quick-win ~ .finding-severity-track .finding-severity-bar,
+    .severity-quick-win .finding-severity-bar,
+    .finding-severity-bar.severity-quick-win {
+      width: 36%;
+      background: linear-gradient(90deg, #10B981 0%, #0F766E 100%);
     }
 
     /* Executive Acquisition CTA Bar */
     #buyout-banner {
-      background: var(--surface-primary);
-      border: 1px solid var(--border-hairline);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(229, 231, 235, 0.9);
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow-md);
       padding: 30px 32px;
@@ -593,7 +1260,7 @@
     }
 
     .price-box {
-      background: var(--surface-subtle);
+      background: rgba(247, 248, 250, 0.88);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
       padding: 14px 18px;
@@ -601,9 +1268,7 @@
     }
 
     .price-box-highlight {
-      background-color: #FAFAFF;
-      background-color: color-mix(in srgb, var(--brand-accent) 6%, white);
-      border-color: #D8DBFE;
+      background-color: color-mix(in srgb, var(--brand-accent) 7%, rgba(255, 255, 255, 0.92));
       border-color: color-mix(in srgb, var(--brand-accent) 26%, white);
     }
 
@@ -634,7 +1299,7 @@
       gap: 12px;
       flex-wrap: wrap;
       padding-top: 20px;
-      border-top: 1px solid var(--border-hairline);
+      border-top: 1px solid rgba(229, 231, 235, 0.85);
     }
 
     /* Buttons */
@@ -664,16 +1329,16 @@
     .btn-primary {
       background-color: var(--brand-accent);
       color: #FFFFFF;
-      box-shadow: 0 2px 6px rgba(10, 37, 64, 0.14);
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-accent) 30%, rgba(10, 37, 64, 0.14));
     }
 
     .btn-primary:hover {
       filter: brightness(0.94);
-      box-shadow: 0 4px 12px rgba(10, 37, 64, 0.18);
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--brand-accent) 36%, rgba(10, 37, 64, 0.18));
     }
 
     .btn-secondary {
-      background-color: var(--surface-primary);
+      background-color: rgba(255, 255, 255, 0.92);
       color: var(--ink-primary);
       border-color: var(--border-strong);
       box-shadow: var(--shadow-xs);
@@ -685,7 +1350,7 @@
     }
 
     .btn-ghost {
-      background-color: var(--surface-subtle);
+      background-color: rgba(247, 248, 250, 0.85);
       color: var(--ink-muted);
       border-color: var(--border-hairline);
     }
@@ -703,11 +1368,15 @@
 
     /* Footer */
     .site-footer {
-      border-top: 1px solid var(--border-hairline);
-      background: var(--surface-primary);
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(229, 231, 235, 0.82);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
       padding: 24px 0;
       font-size: 13px;
-      color: var(--ink-soft);
+      color: var(--ink-muted);
     }
 
     .footer-inner {
@@ -728,11 +1397,12 @@
       justify-content: center;
       padding: 16px;
       background: rgba(10, 37, 64, 0.45);
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(6px);
     }
 
     .modal-dialog {
-      background: var(--surface-primary);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(24px) saturate(160%);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-xl);
       box-shadow: 0 24px 60px rgba(10, 37, 64, 0.22);
@@ -1102,10 +1772,19 @@
     }
     /* WARROOM_CSS_END */
 
-    /* Responsive Breakpoints (1024px / 768px / Mobile) */
+    /* Responsive Breakpoints (1024px / 768px / 390px Mobile) */
     @media (max-width: 1024px) {
       .workbench-grid {
         grid-template-columns: 1fr;
+      }
+
+      .viz-bento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .viz-card-wide,
+      .viz-card-full {
+        grid-column: auto;
       }
 
       #findings-list {
@@ -1123,12 +1802,22 @@
       }
 
       .inputs-card,
+      .viz-card,
       #buyout-banner {
-        padding: 22px 20px;
+        padding: 20px 18px;
       }
 
       .kpi-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pricing-tiers {
+        width: 100%;
+      }
+
+      .price-box {
+        flex: 1 1 160px;
+        min-width: 0;
       }
 
       .buyout-actions {
@@ -1146,13 +1835,89 @@
     }
 
     @media (max-width: 520px) {
+      .container {
+        padding: 0 14px;
+      }
+
       .kpi-grid {
         grid-template-columns: 1fr;
+      }
+
+      .signal-flow-connector {
+        height: 40px;
+      }
+
+      .viz-trajectory-wrap {
+        min-height: 200px;
+      }
+
+      .viz-tooltip {
+        min-width: 150px;
+        max-width: calc(100% - 16px);
+        font-size: 11.5px;
+      }
+
+      .pricing-tiers {
+        flex-direction: column;
+      }
+
+      .price-box {
+        width: 100%;
+      }
+    }
+
+    /* Accessibility: Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .bg-photo,
+      .signal-pulse-path,
+      .viz-beacon-ring,
+      .kpi-card.is-fast-payback {
+        animation: none !important;
+      }
+
+      .bg-photo,
+      .bg-canvas {
+        translate: 0 0 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .sheen-card::after {
+        display: none !important;
+      }
+
+      .kpi-card,
+      .viz-card,
+      .finding-card,
+      .btn,
+      .slider-pill,
+      .waterfall-bar,
+      .finding-severity-bar,
+      .viz-tooltip,
+      .gauge-arc,
+      input[type="range"][data-metric]::-webkit-slider-thumb,
+      input[type="range"][data-metric]::-moz-range-thumb {
+        transition: none !important;
+      }
+
+      .finding-card:hover,
+      .btn:active {
+        transform: none !important;
       }
     }
   </style>
 </head>
 <body>
+  <div id="bg-stage" aria-hidden="true">
+    <img id="bg-photo" class="bg-photo" src="./assets/bg-studio.webp" alt="" decoding="async">
+    <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-scrim" aria-hidden="true"></div>
+  </div>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand-identity">
@@ -1202,7 +1967,7 @@
       </div>
 
       <div class="workbench-grid">
-        <div class="card inputs-card">
+        <div class="card inputs-card sheen-card">
           <div class="inputs-card-header">
             <h3 class="inputs-card-title">Operational Parameters</h3>
             <span class="inputs-card-hint">Live browser recalculation</span>
@@ -1214,8 +1979,9 @@
                 <label class="slider-label" for="slider-seats">Affected Enterprise Seats / Endpoints</label>
                 <span class="slider-readout" data-metric-display="seats">180</span>
               </div>
-              <div class="slider-track-wrap">
+              <div class="slider-track-wrap" style="--slider-pct: 8.5%;">
                 <input id="slider-seats" type="range" data-metric="seats" min="10" max="2000" step="10" value="180">
+                <span class="slider-pill" data-metric-pill="seats" aria-hidden="true">180</span>
               </div>
               <div class="slider-bounds">
                 <span>10</span>
@@ -1228,8 +1994,9 @@
                 <label class="slider-label" for="slider-monthly-spend">Monthly Compliance &amp; Ops Spend</label>
                 <span class="slider-readout" data-metric-display="monthlySpend">$55,000</span>
               </div>
-              <div class="slider-track-wrap">
+              <div class="slider-track-wrap" style="--slider-pct: 10.1%;">
                 <input id="slider-monthly-spend" type="range" data-metric="monthlySpend" min="5000" max="500000" step="1000" value="55000">
+                <span class="slider-pill" data-metric-pill="monthlySpend" aria-hidden="true">$55,000</span>
               </div>
               <div class="slider-bounds">
                 <span>$5,000</span>
@@ -1242,8 +2009,9 @@
                 <label class="slider-label" for="slider-manual-hours">Manual Engineering / Legal Hours</label>
                 <span class="slider-readout" data-metric-display="manualHours">160 hrs/mo</span>
               </div>
-              <div class="slider-track-wrap">
+              <div class="slider-track-wrap" style="--slider-pct: 15.2%;">
                 <input id="slider-manual-hours" type="range" data-metric="manualHours" min="10" max="1000" step="5" value="160">
+                <span class="slider-pill" data-metric-pill="manualHours" aria-hidden="true">160 hrs/mo</span>
               </div>
               <div class="slider-bounds">
                 <span>10 hrs/mo</span>
@@ -1256,8 +2024,9 @@
                 <label class="slider-label" for="slider-risk-exposure">Regulatory &amp; Deal-Stall Exposure</label>
                 <span class="slider-readout" data-metric-display="riskExposure">88 / 100</span>
               </div>
-              <div class="slider-track-wrap">
+              <div class="slider-track-wrap" style="--slider-pct: 86.7%;">
                 <input id="slider-risk-exposure" type="range" data-metric="riskExposure" min="10" max="100" step="1" value="88">
+                <span class="slider-pill" data-metric-pill="riskExposure" aria-hidden="true">88 / 100</span>
               </div>
               <div class="slider-bounds">
                 <span>10 / 100</span>
@@ -1269,25 +2038,25 @@
 
         <div class="kpi-column">
           <div class="kpi-grid">
-            <div class="kpi-card">
+            <div class="kpi-card sheen-card">
               <span class="kpi-label">Annualized Inefficiency &amp; Exposure</span>
               <div class="kpi-value" id="kpi-annual-waste">$0</div>
               <span class="kpi-caption">Combined compliance labor, tooling drag, and delayed enterprise closes.</span>
             </div>
 
-            <div class="kpi-card kpi-card-featured">
+            <div class="kpi-card kpi-card-featured sheen-card">
               <span class="kpi-label">90-Day Recoverable Value</span>
               <div class="kpi-value" id="kpi-90d-recovery">$0</div>
               <span class="kpi-caption">Projected Q1 reclamation via self-serve buyer readiness automation.</span>
             </div>
 
-            <div class="kpi-card">
+            <div class="kpi-card sheen-card" id="kpi-payback-card">
               <span class="kpi-label">Projected Payback Period</span>
               <div class="kpi-value" id="kpi-payback-days">0 Days</div>
               <span class="kpi-caption">Time to recover full deployment investment against daily reclaim rate.</span>
             </div>
 
-            <div class="kpi-card">
+            <div class="kpi-card sheen-card">
               <span class="kpi-label">Compliance &amp; Execution Risk Score</span>
               <div class="kpi-value" id="kpi-risk-score">88 / 100</div>
               <span class="kpi-caption">Composite audit readiness and statutory enforcement exposure index.</span>
@@ -1304,6 +2073,148 @@
       </div>
     </section>
 
+    <div class="signal-flow-wrap" aria-hidden="true">
+      <svg id="signal-flow-svg" class="signal-flow-connector" viewBox="0 0 1160 64" preserveAspectRatio="none" aria-hidden="true">
+        <path class="signal-rail-path" d="M 270 0 C 270 32, 390 26, 390 64" />
+        <path class="signal-rail-path" d="M 870 0 C 870 32, 580 26, 580 64" />
+        <path class="signal-rail-path" d="M 870 0 C 870 34, 960 28, 960 64" />
+        <path class="signal-pulse-path" d="M 270 0 C 270 32, 390 26, 390 64" />
+        <path class="signal-pulse-path is-delayed" d="M 870 0 C 870 32, 580 26, 580 64" />
+        <path class="signal-pulse-path is-delayed-2" d="M 870 0 C 870 34, 960 28, 960 64" />
+        <circle class="signal-node-dot" cx="270" cy="4" r="3" />
+        <circle class="signal-node-dot" cx="870" cy="4" r="3" />
+        <circle class="signal-node-dot" cx="390" cy="60" r="3" />
+        <circle class="signal-node-dot" cx="580" cy="60" r="3" />
+        <circle class="signal-node-dot" cx="960" cy="60" r="3" />
+      </svg>
+    </div>
+
+    <section aria-labelledby="viz-heading" class="viz-section">
+      <div class="section-header">
+        <div>
+          <h2 id="viz-heading" class="section-title">12-Month Trajectory, Exposure &amp; ROI Attribution</h2>
+          <p class="section-subtitle">Synchronized projection modeling cumulative status-quo burn against automated recovery and acquisition payback.</p>
+        </div>
+      </div>
+
+      <div class="viz-bento-grid">
+        <article id="viz-trajectory" class="viz-card viz-card-wide sheen-card">
+          <div class="viz-card-header">
+            <div>
+              <h3 class="viz-card-title">12-Month Cumulative Waste vs. Recovery</h3>
+              <p class="viz-card-subtitle">Status Quo Burn vs. Post-Deployment Recovery · Hover or scrub to inspect monthly delta</p>
+            </div>
+            <div class="viz-legend" aria-label="Chart legend">
+              <span class="viz-legend-item">
+                <span class="viz-legend-dot viz-dot-waste" aria-hidden="true"></span>
+                Status Quo Burn
+              </span>
+              <span class="viz-legend-item">
+                <span class="viz-legend-dot viz-dot-recovery" aria-hidden="true"></span>
+                Post-Deployment Recovery
+              </span>
+              <span class="viz-legend-item">
+                <span class="viz-legend-dot viz-dot-cliff" aria-hidden="true"></span>
+                90-Day / Jan 1 Cliff
+              </span>
+            </div>
+          </div>
+          <div class="viz-canvas-wrap viz-trajectory-wrap">
+            <svg class="viz-svg viz-trajectory-svg" viewBox="0 0 680 260" role="img" aria-label="12-month cumulative waste versus recovery spline chart">
+              <defs>
+                <linearGradient id="grad-waste" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#DC2626" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#DC2626" stop-opacity="0.01" />
+                </linearGradient>
+                <linearGradient id="grad-recovery" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#635BFF" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#635BFF" stop-opacity="0.02" />
+                </linearGradient>
+              </defs>
+              <g class="viz-gridlines">
+                <line class="viz-gridline" x1="56" y1="30" x2="656" y2="30" />
+                <line class="viz-gridline" x1="56" y1="78" x2="656" y2="78" />
+                <line class="viz-gridline" x1="56" y1="126" x2="656" y2="126" />
+                <line class="viz-gridline" x1="56" y1="174" x2="656" y2="174" />
+                <line class="viz-gridline" x1="56" y1="222" x2="656" y2="222" />
+              </g>
+              <line class="viz-milestone-line" x1="192" y1="22" x2="192" y2="222" />
+              <circle class="viz-beacon-ring" cx="192" cy="30" r="8" />
+              <circle class="viz-beacon" cx="192" cy="30" r="3.5" />
+              <path class="viz-area-waste" d="M56,214 C180,184 420,106 656,36 L656,222 L56,222 Z" fill="url(#grad-waste)" />
+              <path class="viz-area-recovery" d="M56,218 C180,196 420,140 656,76 L656,222 L56,222 Z" fill="url(#grad-recovery)" />
+              <path class="viz-curve-waste" d="M56,214 C180,184 420,106 656,36" />
+              <path class="viz-curve-recovery" d="M56,218 C180,196 420,140 656,76" />
+            </svg>
+            <div class="viz-tooltip" role="status" aria-live="polite" hidden></div>
+          </div>
+        </article>
+
+        <article id="viz-risk-gauge" class="viz-card sheen-card">
+          <div class="viz-card-header">
+            <div>
+              <h3 class="viz-card-title">Compliance &amp; Exposure Gauge</h3>
+              <p class="viz-card-subtitle">Weighted statutory &amp; deal-stall index</p>
+            </div>
+          </div>
+          <div class="viz-canvas-wrap viz-gauge-wrap">
+            <svg class="viz-svg viz-gauge-svg" viewBox="0 0 280 186" role="img" aria-label="Compliance and exposure radial gauge">
+              <path class="gauge-track" d="M 38 152 A 102 102 0 0 1 242 152" />
+              <path class="gauge-arc" d="M 38 152 A 102 102 0 0 1 242 152" />
+              <g class="gauge-ticks"></g>
+              <g class="gauge-needle" transform="translate(140, 152) rotate(0)">
+                <line x1="0" y1="6" x2="0" y2="-82" />
+                <circle class="gauge-hub" cx="0" cy="0" r="6" />
+              </g>
+              <text class="gauge-score" x="140" y="128" text-anchor="middle">88</text>
+              <text class="gauge-status" x="140" y="174" text-anchor="middle">High Exposure</text>
+            </svg>
+          </div>
+        </article>
+
+        <article id="viz-roi-waterfall" class="viz-card viz-card-full sheen-card">
+          <div class="viz-card-header">
+            <div>
+              <h3 class="viz-card-title">Payback &amp; ROI Attribution Waterfall</h3>
+              <p class="viz-card-subtitle">Turnkey deployment cost contrasted against 90-day capture and annualized recoverable value</p>
+            </div>
+            <span class="viz-roi-badge tabular-nums">Year-1 ROI Multiple</span>
+          </div>
+          <div class="viz-canvas-wrap viz-waterfall-wrap">
+            <div class="waterfall-list">
+              <div class="waterfall-row">
+                <div class="waterfall-meta">
+                  <span class="waterfall-label">Turnkey Acquisition Cost</span>
+                  <span class="waterfall-value tabular-nums">$15,000</span>
+                </div>
+                <div class="waterfall-track">
+                  <div class="waterfall-bar waterfall-bar-cost" style="width: 6%;"></div>
+                </div>
+              </div>
+              <div class="waterfall-row">
+                <div class="waterfall-meta">
+                  <span class="waterfall-label">90-Day Recoverable Value</span>
+                  <span class="waterfall-value tabular-nums">$105,345</span>
+                </div>
+                <div class="waterfall-track">
+                  <div class="waterfall-bar waterfall-bar-recovery" style="width: 24%;"></div>
+                </div>
+              </div>
+              <div class="waterfall-row">
+                <div class="waterfall-meta">
+                  <span class="waterfall-label">Annualized Recoverable Exposure</span>
+                  <span class="waterfall-value tabular-nums">$585,252</span>
+                </div>
+                <div class="waterfall-track">
+                  <div class="waterfall-bar waterfall-bar-annual" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section aria-labelledby="findings-heading">
       <div class="section-header">
         <div>
@@ -1313,26 +2224,35 @@
       </div>
 
       <div id="findings-list">
-        <article class="finding-card">
+        <article class="finding-card sheen-card">
           <span class="finding-badge severity-high">High</span>
           <h3 class="finding-title">Jan 1, 2027 CA &amp; CO ADMT notice cliff in 20 days</h3>
           <p class="finding-impact">Enterprise HR buyers stall Q1 renewals without documented pre-decision notice and human-review opt-out proofs.</p>
+          <div class="finding-severity-track" aria-hidden="true">
+            <div class="finding-severity-bar severity-high"></div>
+          </div>
         </article>
-        <article class="finding-card">
+        <article class="finding-card sheen-card">
           <span class="finding-badge severity-medium">Medium</span>
           <h3 class="finding-title">No interactive customer compliance estimator on pricing page</h3>
           <p class="finding-impact">Legal teams spend 3-4 weeks emailing sales for Colorado/California ADMT scope answers.</p>
+          <div class="finding-severity-track" aria-hidden="true">
+            <div class="finding-severity-bar severity-medium"></div>
+          </div>
         </article>
-        <article class="finding-card">
+        <article class="finding-card sheen-card">
           <span class="finding-badge severity-quick-win">Quick Win</span>
           <h3 class="finding-title">Zero-backend ADMT Readiness &amp; Notice Generator</h3>
           <p class="finding-impact">White-label embed deploys on your docs subdomain in 10 minutes with full IP ownership.</p>
+          <div class="finding-severity-track" aria-hidden="true">
+            <div class="finding-severity-bar severity-quick-win"></div>
+          </div>
         </article>
       </div>
     </section>
 
     <section aria-label="Executive Acquisition Options">
-      <div id="buyout-banner">
+      <div id="buyout-banner" class="sheen-card">
         <div class="buyout-top">
           <div class="buyout-copy">
             <p class="buyout-eyebrow">Immediate Deployment &amp; IP Acquisition</p>
@@ -1353,7 +2273,7 @@
         </div>
 
         <div class="buyout-actions">
-          <a id="btn-stripe-lock" class="btn btn-primary" href="REPLACE_WITH_STRIPE_PAYMENT_LINK" target="_blank" rel="noopener noreferrer">
+          <a id="btn-stripe-lock" class="btn btn-primary sheen-card" href="REPLACE_WITH_STRIPE_PAYMENT_LINK" target="_blank" rel="noopener noreferrer">
             Corporate Card Stripe Lock
           </a>
           <button type="button" id="btn-wire-modal" class="btn btn-secondary">
