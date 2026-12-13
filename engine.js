@@ -7,7 +7,7 @@
    * ========================================================================= */
 
   const STORAGE_KEY = 'trojanblitz_pipeline_v1';
-  const DEFAULT_DEADLINE_ISO = '2026-12-14T23:30:00Z';
+  const DEFAULT_DEADLINE_ISO = '2027-01-01T06:00:00Z';
   const DEFAULT_REVENUE_GOAL = 47000;
   const DEFAULT_ACCENT = '#635BFF';
   const DEFAULT_STRIPE_PLACEHOLDER = 'REPLACE_WITH_STRIPE_PAYMENT_LINK';
@@ -24,6 +24,15 @@
     buyoutPrice: { min: 1000, max: 500000, fallback: 47000 }
   };
 
+  /* studio patch: runtime phrase for the Jan 1, 2027 trigger (was hard-coded "in 20 days"). Uses the visitor's local midnight. */
+  function cliffPhrase() {
+    var days = Math.ceil((new Date(2027, 0, 1).getTime() - Date.now()) / 86400000);
+    if (days > 1) return 'in ' + days + ' days';
+    if (days === 1) return 'tomorrow';
+    if (days === 0) return 'today';
+    return 'has passed';
+  }
+
   /* Embedded fallback profile if ./targets.json is unreachable (e.g., file://) */
   const FALLBACK_CONFIG = {
     deadlineIso: DEFAULT_DEADLINE_ISO,
@@ -33,7 +42,7 @@
       {
         slug: 'admt-hr-screening',
         company: 'Archetype 01 — AI Recruiting & Talent Screening SaaS',
-        vertical: 'CA CCPA ADMT & Colorado AI Act (Jan 1, 2027)',
+        vertical: 'CA CCPA ADMT & Colorado ADMT Act (Jan 1, 2027)',
         accent: '#4F46E5',
         priceTier: 15000,
         buyoutPrice: 47000,
@@ -44,7 +53,7 @@
         findings: [
           {
             severity: 'High',
-            title: 'Jan 1, 2027 CA & CO ADMT notice cliff in 20 days',
+            title: 'Jan 1, 2027 CA & CO ADMT notice cliff ' + cliffPhrase(),
             impact:
               'Enterprise HR buyers stall Q1 renewals without documented pre-decision notice and human-review opt-out proofs.'
           },
@@ -3311,11 +3320,11 @@
         '.',
       'You can test the live interactive artifact directly here (no login or backend required): ' +
         shareUrl,
-      'If it belongs on your site or in Monday\'s pipeline, you can lock deployment (' +
+      'If it belongs on your site before the Jan 1, 2027 ADMT date, you can lock deployment (' +
         formatUSD(target.priceTier) +
         ') or exclusive full source IP ownership (' +
         formatUSD(target.buyoutPrice) +
-        ') directly on the page for same-day Monday 5:30 PM CST handover.'
+        ') directly on the page.'
     ].join('\n\n');
   }
 
@@ -3633,7 +3642,7 @@
       '      if (href === STRIPE_PLACEHOLDER) {',
       "        stripeBtn.addEventListener('click', function (e) {",
       '          e.preventDefault();',
-      "          showToast('Use Monday Fedwire Transfer or configure Stripe Payment Link.');",
+      "          showToast('Use the wire transfer option or configure Stripe Payment Link.');",
       '        });',
       '      }',
       '    }',
@@ -3929,9 +3938,21 @@
   async function loadConfigData() {
     if (typeof window.fetch === 'function') {
       try {
-        const response = await window.fetch('./targets.json', { cache: 'no-store' });
-        if (response.ok) {
-          const data = await response.json();
+        // studio 2026-12-13: one JSON per target (./t/<slug>.json); no combined list is published.
+        // Pages may answer a missing file with index.html (200), so parse defensively and fall back to _default.
+        const qSlug = sanitizeSlug(new URLSearchParams(window.location.search).get('t') || '', '');
+        const tryJson = async function (url) {
+          try {
+            const res = await window.fetch(url, { cache: 'no-store' });
+            if (!res.ok) return null;
+            return await res.json();
+          } catch (_) {
+            return null;
+          }
+        };
+        let data = qSlug ? await tryJson('./t/' + encodeURIComponent(qSlug) + '.json') : null;
+        if (!data || !Array.isArray(data.targets)) data = await tryJson('./t/_default.json');
+        {
           if (
             data &&
             typeof data === 'object' &&
@@ -4054,7 +4075,7 @@
         const currentHref = dom.btnStripeLock.getAttribute('href') || '';
         if (currentHref === DEFAULT_STRIPE_PLACEHOLDER) {
           event.preventDefault();
-          showToast('Configure Stripe Payment Link in targets.json or use Monday Fedwire Transfer.');
+          showToast('Configure Stripe Payment Link in t/<slug>.json or use the wire transfer option.');
           openWireModal();
         }
       });

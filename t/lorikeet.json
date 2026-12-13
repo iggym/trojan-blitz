@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "lorikeet",
+      "company": "Lorikeet",
+      "vertical": "CA AB 1609, CO Chatbot Safety & Regulated CX (Jan 1, 2027)",
+      "accent": "#4348DC",
+      "priceTier": 12000,
+      "buyoutPrice": 40000,
+      "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
+      "headline": "Regulated Fintech & Healthtech Chatbot Compliance Workbench",
+      "subhead": "Interactive CA AB 1609 / CO disclosure scorer and per-resolution ROI simulator built for Lorikeet's regulated enterprise support prospects.",
+      "defaults": {
+        "seats": 175,
+        "monthlySpend": 66000,
+        "manualHours": 160,
+        "riskExposure": 90
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "Fintech & healthtech AI concierges face Jan 1, 2027 CA/CO chatbot rules",
+          "impact": "Regulated deployers across chat, email, and voice need explicit AI-disclosure, minor-safety, and human-handoff proofs before Jan 1."
+        },
+        {
+          "severity": "Medium",
+          "title": "/pricing lists no unit resolution rates; /security and /trust return 404",
+          "impact": "Compliance officers at fintech and health companies cannot inspect ISO 27001/SOC 2/HIPAA + AB 1609 readiness self-serve."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "Zero-Backend Regulated CX Compliance & Resolution ROI Tool",
+          "impact": "Runs 100% locally in browser—zero customer data leaves the prospect's machine during security evaluation."
+        }
+      ]
+    }
+  ]
+}

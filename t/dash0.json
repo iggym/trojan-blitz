@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "dash0",
+      "company": "Dash0",
+      "vertical": "High-CAC OpenTelemetry Observability & Legacy APM Displacement",
+      "accent": "#4657C4",
+      "priceTier": 15000,
+      "buyoutPrice": 47000,
+      "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+      "headline": "OpenTelemetry Ingest & Legacy-APM Displacement TCO Bench",
+      "subhead": "Interactive OTel span/log volume cost simulator and serverless AWS/Lumigo migration estimator engineered for Dash0's enterprise growth funnel.",
+      "defaults": {
+        "seats": 220,
+        "monthlySpend": 128000,
+        "manualHours": 135,
+        "riskExposure": 76
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "Paid observability traffic hits Book a Demo without live OTel TCO math",
+          "impact": "Post-$110M Series B & Lumigo acquisition, Dash0 competes directly against Datadog/New Relic on predictable OTel pricing."
+        },
+        {
+          "severity": "Medium",
+          "title": "/pricing & /security are solid, but no interactive bill-shock comparator",
+          "impact": "Solutions engineers still build manual migration spreadsheets to quantify Kubernetes + AWS Lambda observability savings."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "Drop-In OpenTelemetry Cost & Cardinality Simulator",
+          "impact": "Zero-infrastructure single-file web tool that turns paid clicks into self-qualified enterprise pipeline."
+        }
+      ]
+    }
+  ]
+}

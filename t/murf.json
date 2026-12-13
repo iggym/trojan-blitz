@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "murf",
+      "company": "Murf AI",
+      "vertical": "EU AI Act Art. 50(2) & CA Audio Provenance",
+      "accent": "#5E46E8",
+      "priceTier": 12000,
+      "buyoutPrice": 36000,
+      "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
+      "headline": "Synthetic Voice Art. 50(2) Watermarking & API ROI Workbench",
+      "subhead": "Interactive EU/CA audio-provenance readiness bench and enterprise voice-production TCO calculator engineered for Murf AI's enterprise pipeline.",
+      "defaults": {
+        "seats": 135,
+        "monthlySpend": 49000,
+        "manualHours": 130,
+        "riskExposure": 84
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "Synthetic voiceovers & dubbing face active EU Art. 50(2) & Jan 1 CA rules",
+          "impact": "Enterprise media, e-learning, and IVR buyers require verifiable audio-watermarking and disclosure readiness before 2027 rollouts."
+        },
+        {
+          "severity": "Medium",
+          "title": "/pricing exposes no enterprise API dollar rates despite strong /security page",
+          "impact": "Enterprise visitors hitting Contact Sales / Book a Demo lack a dedicated audio-provenance compliance & studio-replacement calculator."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "Turnkey Audio Provenance & Voice-API TCO Estimator",
+          "impact": "Zero-infrastructure white-label tool ready to embed on murf.ai to accelerate enterprise procurement."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "qusecure",
+      "company": "QuSecure",
+      "vertical": "EU PQC Inventory (End-2026), NIST IR 8547 & Federal PQC",
+      "accent": "#9A5A2E",
+      "priceTier": 12000,
+      "buyoutPrice": 38000,
+      "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
+      "headline": "Crypto-Agility & Post-Quantum Migration ROI Workbench",
+      "subhead": "Interactive NSA/NIST PQC transition timeline estimator and zero-rip-and-replace savings calculator engineered for QuSecure's federal and financial buyers.",
+      "defaults": {
+        "seats": 240,
+        "monthlySpend": 96000,
+        "manualHours": 190,
+        "riskExposure": 90
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "Dec 2026 NSA PQC advisory & EU inventory cliff compress CISO timelines",
+          "impact": "Financial and federal security leaders face immediate board pressure to scope cryptographic-agility budgets for Q1 2027."
+        },
+        {
+          "severity": "Medium",
+          "title": "/pricing, /security, and /trust return 404; site funnels to Book a Demo",
+          "impact": "High-intent enterprise CISOs arriving from Dec 2026 CNN/press coverage hit a static demo form instead of a live PQC readiness bench."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "Standalone Crypto-Agility Exposure & Budget Estimator",
+          "impact": "White-label single-file artifact ready to embed on qusecure.com or share ahead of PQC Ideation Workshops."
+        }
+      ]
+    }
+  ]
+}

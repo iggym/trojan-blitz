@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "crescendo",
+      "company": "Crescendo",
+      "vertical": "CA AB 1609 & CO Chatbot Safety Act (Jan 1, 2027)",
+      "accent": "#7142B9",
+      "priceTier": 15000,
+      "buyoutPrice": 47000,
+      "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+      "headline": "Augmented AI-CX Disclosure & Outcome-Pricing ROI Bench",
+      "subhead": "Interactive CA AB 1609 / CO Chatbot Safety compliance mapper and AI+human CX cost comparator engineered for Crescendo's enterprise pipeline.",
+      "defaults": {
+        "seats": 310,
+        "monthlySpend": 115000,
+        "manualHours": 220,
+        "riskExposure": 87
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "Omnichannel AI assistants face Jan 1, 2027 CA AB 1609 & CO mandates",
+          "impact": "Retail, connected-device, and wellness brands running Crescendo across chat, voice, and SMS require documented disclosure & escalation proofs."
+        },
+        {
+          "severity": "Medium",
+          "title": "No public pricing matrix; every CTA funnels to Get a Demo",
+          "impact": "Enterprise CX buyers cannot model outcome-based resolution pricing vs. legacy BPO/CCaaS stacks before entering a sales cycle."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "Interactive BPO-Displacement & Jan 1 Chatbot Compliance Bench",
+          "impact": "Instant executive calculator for Crescendo's enterprise AEs and high-intent paid search traffic."
+        }
+      ]
+    }
+  ]
+}

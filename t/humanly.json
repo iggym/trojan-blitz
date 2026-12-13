@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "humanly",
+      "company": "Humanly",
+      "vertical": "CA CCPA ADMT & Colorado ADMT Act (Jan 1, 2027)",
+      "accent": "#0021BB",
+      "priceTier": 15000,
+      "buyoutPrice": 47000,
+      "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+      "headline": "Jan 1 ADMT Notice & High-Volume Screening Readiness Bench",
+      "subhead": "Pre-built CA/CO ADMT pre-decision notice, human-review opt-out workflow, and enterprise ROI workbench tailored for Humanly's high-volume frontline screening buyers.",
+      "defaults": {
+        "seats": 240,
+        "monthlySpend": 72000,
+        "manualHours": 185,
+        "riskExposure": 91
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "Jan 1, 2027 CA & CO ADMT cliff hits high-volume AI interviews",
+          "impact": "Frontline employers using automated screening across CA/CO need documented pre-decision notices and human-review opt-out workflows before Q1 renewals."
+        },
+        {
+          "severity": "Medium",
+          "title": "Pricing page publishes no dollar tiers and gates enterprise scope behind demo",
+          "impact": "Enterprise TA and legal buyers evaluating Humanly's outcomes model cannot self-size ADMT compliance scope or payback before booking a sales call."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "White-label ADMT Readiness & Screening ROI Workbench",
+          "impact": "Zero-backend single-file HTML artifact deploys on humanly.io or trust subdomain in 10 minutes with full IP ownership."
+        }
+      ]
+    }
+  ]
+}

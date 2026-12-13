@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "bria",
+      "company": "Bria",
+      "vertical": "EU AI Act Art. 50(2), C2PA & Licensed GenAI Provenance",
+      "accent": "#671ECC",
+      "priceTier": 15000,
+      "buyoutPrice": 45000,
+      "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+      "headline": "Licensed Visual GenAI Art. 50(2) & IP Indemnity ROI Bench",
+      "subhead": "Interactive EU AI Act Article 50(2) provenance readiness scorer and copyright-risk avoidance calculator tailored for Bria's enterprise visual AI buyers.",
+      "defaults": {
+        "seats": 190,
+        "monthlySpend": 84000,
+        "manualHours": 145,
+        "riskExposure": 88
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "EU Art. 50(2) & Jan 1 CA provenance rules amplify licensed-AI urgency",
+          "impact": "Enterprise retail and media teams need instant proof that generated visuals satisfy machine-readable marking and IP-attribution rules."
+        },
+        {
+          "severity": "Medium",
+          "title": "/security and /trust return 404 despite SOC 2, ISO 27001 & GDPR badges",
+          "impact": "Homepage cites ROI and compliance, but general counsels lack an interactive provenance & indemnity estimator before contacting sales."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "Client-Side Visual GenAI Compliance & Attribution Calculator",
+          "impact": "Quantifies legal-risk reduction vs. unlicensed models in 60 seconds with zero backend infrastructure."
+        }
+      ]
+    }
+  ]
+}

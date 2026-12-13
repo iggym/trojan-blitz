@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "elly",
+      "company": "Elly",
+      "vertical": "CA CCPA ADMT & Colorado ADMT Act (Jan 1, 2027)",
+      "accent": "#227D74",
+      "priceTier": 12000,
+      "buyoutPrice": 35000,
+      "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
+      "headline": "AI-Native Hiring ROI & Jan 1 ADMT Transparency Workbench",
+      "subhead": "Interactive agency-replacement savings estimator and CA/CO ADMT explainability scorer built for Elly's growth-stage hiring buyers.",
+      "defaults": {
+        "seats": 95,
+        "monthlySpend": 44000,
+        "manualHours": 120,
+        "riskExposure": 85
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "AI Application Review & AI Interviewer enter Jan 1, 2027 CA/CO ADMT scope",
+          "impact": "Employers using automated candidate ranking and structured AI screens need documented pre-decision notices and manual-override audit trails."
+        },
+        {
+          "severity": "Medium",
+          "title": "/security and /trust return 404 despite SOC 2/GDPR mentions in FAQ",
+          "impact": "Security-conscious startup and mid-market buyers lack a dedicated interactive trust & compliance artifact to share with counsel."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "Agency-vs-Elly Savings & ADMT Readiness Estimator",
+          "impact": "Turns Elly's 50%-lower-cost positioning into an interactive CFO-ready calculator with full source ownership."
+        }
+      ]
+    }
+  ]
+}

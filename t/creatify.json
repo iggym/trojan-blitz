@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "creatify",
+      "company": "Creatify",
+      "vertical": "EU AI Act Art. 50(2) & CA Synthetic Ad Disclosure",
+      "accent": "#4F33EB",
+      "priceTier": 12000,
+      "buyoutPrice": 38000,
+      "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
+      "headline": "AI Video Ad Provenance & Agency Production ROI Workbench",
+      "subhead": "Interactive EU Art. 50(2) / CA synthetic-ad disclosure scorer and creative-spend savings calculator built for Creatify's brand and agency buyers.",
+      "defaults": {
+        "seats": 120,
+        "monthlySpend": 58000,
+        "manualHours": 150,
+        "riskExposure": 89
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "1,500+ AI avatars in paid social ads trigger Dec 2026 EU & Jan 1 CA rules",
+          "impact": "Brands and Wix/Shopify merchants scaling AI UGC ads across Meta, TikTok, and EU markets need clear synthetic-marking compliance guidance."
+        },
+        {
+          "severity": "Medium",
+          "title": "/security and /trust return 404; Enterprise tier routes to Contact Sales",
+          "impact": "Performance agencies evaluating watermark-free Enterprise plans have no self-serve compliance or ad-production ROI calculator."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "White-Label Ad-Creative ROI & Art. 50(2) Disclosure Bench",
+          "impact": "Converts high-intent agency traffic from static Book a Demo forms into qualified Enterprise pipeline."
+        }
+      ]
+    }
+  ]
+}

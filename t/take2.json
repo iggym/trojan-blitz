@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "take2",
+      "company": "Take2",
+      "vertical": "CA CCPA ADMT & Healthcare AI Screening (Jan 1, 2027)",
+      "accent": "#143A63",
+      "priceTier": 12000,
+      "buyoutPrice": 38000,
+      "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
+      "headline": "Healthcare Voice AI ADMT Notice & Opt-Out Readiness Bench",
+      "subhead": "Interactive CA/CO ADMT disclosure mapper and hospital-recruiter time-savings calculator engineered for Take2's health-system TA buyers.",
+      "defaults": {
+        "seats": 190,
+        "monthlySpend": 62000,
+        "manualHours": 195,
+        "riskExposure": 93
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "Automated 24/7 AI phone screens face strict Jan 1, 2027 CA/CO ADMT cliff",
+          "impact": "Health systems running automated candidate scoring and knockout logic without human-in-the-loop need immediate pre-decision notice & opt-out proofs."
+        },
+        {
+          "severity": "Medium",
+          "title": "/pricing, /security, and /trust return 404; every CTA routes to Book a Demo",
+          "impact": "Hospital CHROs and legal teams cannot self-assess pilot ROI or ADMT/HIPAA compliance posture before scheduling a discovery call."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "Zero-Backend Healthcare ADMT & Recruiter-Capacity Calculator",
+          "impact": "Runs 100% client-side with zero PHI/PII transmission, accelerating health-system 3-month pilot approvals."
+        }
+      ]
+    }
+  ]
+}

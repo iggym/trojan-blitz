@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "lasso-security",
+      "company": "Lasso Security",
+      "vertical": "AI Agent & MCP Runtime Security / High-CAC CISO Pipeline",
+      "accent": "#5B21B6",
+      "priceTier": 12000,
+      "buyoutPrice": 38000,
+      "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
+      "headline": "Enterprise MCP & Autonomous Agent Blast-Radius Scorer",
+      "subhead": "Interactive shadow-agent, MCP tool-permission exposure, and CPU-guardrail ROI calculator built to convert visiting CISOs into Lasso Security PoCs.",
+      "defaults": {
+        "seats": 180,
+        "monthlySpend": 74000,
+        "manualHours": 155,
+        "riskExposure": 88
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "Every homepage CTA routes paid CISO traffic to static Book a Demo forms",
+          "impact": "CISOs evaluating MCP and agentic runtime defense cannot quantify their shadow-agent blast radius before speaking with sales."
+        },
+        {
+          "severity": "Medium",
+          "title": "570x CPU-guardrail cost advantage is static text rather than live math",
+          "impact": "Prospects comparing Lasso's CPU guardrails against cloud-native LLM firewalls have no interactive TCO calculator to model token savings."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "Client-Side MCP Blast-Radius & Guardrail-ROI Workbench",
+          "impact": "100% browser-local CISO lead magnet—zero infra cost, full white-label IP ownership."
+        }
+      ]
+    }
+  ]
+}

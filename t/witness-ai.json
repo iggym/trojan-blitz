@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "witness-ai",
+      "company": "WitnessAI",
+      "vertical": "Enterprise AI Agent/MCP Security & AI FinOps Pipeline",
+      "accent": "#204CE5",
+      "priceTier": 15000,
+      "buyoutPrice": 47000,
+      "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+      "headline": "Shadow MCP Discovery & Enterprise AI-FinOps ROI Workbench",
+      "subhead": "Interactive shadow-AI spend estimator, MCP agent risk scorer, and unified AI-ROI calculator built for WitnessAI's Fortune 500 CISO and CIO pipeline.",
+      "defaults": {
+        "seats": 275,
+        "monthlySpend": 110000,
+        "manualHours": 170,
+        "riskExposure": 89
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "Homepage funnels high-intent enterprise traffic exclusively to Request a Demo",
+          "impact": "Following its $58M Series B and AI FinOps launch, WitnessAI lacks a public interactive calculator to let CISOs model shadow-MCP spend."
+        },
+        {
+          "severity": "Medium",
+          "title": "/pricing, /security, and /trust return 404 on witness.ai",
+          "impact": "Financial-services and Fortune 500 buyers reviewing single-tenant sovereignty and SOC 2 Type II must wait for sales-gated materials."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "Turnkey Public AI-FinOps & Shadow-MCP Exposure Calculator",
+          "impact": "Mirrors WitnessAI's Unified AI ROI Dashboard as a zero-backend top-of-funnel conversion asset."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "siena",
+      "company": "Siena AI",
+      "vertical": "CA AB 1609 & CO Consumer Chatbot Safety (Jan 1, 2027)",
+      "accent": "#2563B8",
+      "priceTier": 12000,
+      "buyoutPrice": 35000,
+      "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
+      "headline": "DTC Commerce Chatbot Disclosure & Revenue-Recovery Bench",
+      "subhead": "Interactive Jan 1, 2027 CA AB 1609 / CO consumer-chatbot compliance scorer and support-to-sales ROI calculator built for Siena AI's brand buyers.",
+      "defaults": {
+        "seats": 110,
+        "monthlySpend": 46000,
+        "manualHours": 135,
+        "riskExposure": 86
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "Consumer-facing DTC shopping & support bots hit Jan 1 CA AB 1609 cliff",
+          "impact": "High-volume consumer brands (Spanx, FIGS, Brooklinen) face direct statutory exposure if AI shopping/support agents omit required disclosures."
+        },
+        {
+          "severity": "Medium",
+          "title": "/pricing hides dollar tiers; /security and /trust return 404 on siena.cx",
+          "impact": "Ecommerce VP CX buyers cannot self-model per-conversation economics or verify compliance posture without booking a call."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "Self-Serve DTC Chatbot Compliance & Deflection Calculator",
+          "impact": "Deploys on siena.cx in minutes to convert consumer-brand leaders with live ROI and AB 1609 readiness math."
+        }
+      ]
+    }
+  ]
+}

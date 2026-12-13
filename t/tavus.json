@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "tavus",
+      "company": "Tavus",
+      "vertical": "EU AI Act Art. 50(2) & CA Synthetic Media Provenance",
+      "accent": "#54527B",
+      "priceTier": 15000,
+      "buyoutPrice": 47000,
+      "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+      "headline": "Real-Time Digital Replica Art. 50(2) & Provenance Audit Bench",
+      "subhead": "Interactive EU AI Act Article 50(2) marking readiness scorer and conversational-video ROI workbench built for Tavus's enterprise developer buyers.",
+      "defaults": {
+        "seats": 165,
+        "monthlySpend": 78000,
+        "manualHours": 135,
+        "riskExposure": 94
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "EU Art. 50(2) marking grace expired Dec 2, 2026 for lifelike video replicas",
+          "impact": "Real-time human-like conversational video agents (Griffin/Phoenix) carry peak EU and Jan 1 CA synthetic-disclosure obligations for enterprise deployers."
+        },
+        {
+          "severity": "Medium",
+          "title": "/security and /trust return 404 despite SOC 2 & HIPAA mentions on /pricing",
+          "impact": "Enterprise healthcare, recruiting, and support buyers lack a self-serve provenance & disclosure estimator to clear legal review."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "Embeddable Synthetic Video Provenance & Disclosure Workbench",
+          "impact": "Zero-backend compliance & ROI calculator that turns regulatory friction into a live enterprise trust asset."
+        }
+      ]
+    }
+  ]
+}

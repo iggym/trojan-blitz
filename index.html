@@ -1464,6 +1464,11 @@
     }
 
     /* Footer */
+    /* studio patch: trust strip (placeholders must be filled before deploy) */
+    .trust-strip { position: relative; z-index: 1; border-top: 1px solid var(--border-hairline); padding: 22px 0; font-size: 14px; line-height: 1.55; }
+    .trust-strip h2 { font-size: 15px; margin: 0 0 8px; }
+    .trust-strip ul { margin: 0; padding-left: 18px; }
+    .trust-strip li { margin: 3px 0; }
     .site-footer {
       position: relative;
       z-index: 1;
@@ -2031,7 +2036,7 @@
         <span class="brand-mark" aria-hidden="true">TB</span>
         <span id="brand-name">Archetype 01 — AI Recruiting &amp; Talent Screening SaaS</span>
       </div>
-      <span id="brand-badge">CA CCPA ADMT &amp; Colorado AI Act (Jan 1, 2027)</span>
+      <span id="brand-badge">CA CCPA ADMT &amp; Colorado ADMT Act (Jan 1, 2027)</span>
     </div>
   </header>
 
@@ -2051,7 +2056,7 @@
           <svg class="hero-trust-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
           </svg>
-          Zero Infrastructure Dependencies
+          Your inputs stay in your browser
         </span>
         <span class="hero-trust-item">
           <svg class="hero-trust-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -2070,6 +2075,7 @@
         <div>
           <h2 id="workbench-heading" class="section-title">Interactive Exposure &amp; Recovery Model</h2>
           <p class="section-subtitle">Calibrate live operational volume to quantify annualized friction, 90-day recoverable value, and payback velocity.</p>
+          <p class="section-subtitle" data-illustrative-note><strong>Illustrative defaults.</strong> The starting values are not the company's data. Change them to yours; the results are a model, not a forecast.</p>
         </div>
       </div>
 
@@ -2333,7 +2339,7 @@
       <div id="findings-list">
         <article class="finding-card sheen-card">
           <span class="finding-badge severity-high">High</span>
-          <h3 class="finding-title">Jan 1, 2027 CA &amp; CO ADMT notice cliff in 20 days</h3>
+          <h3 class="finding-title">Jan 1, 2027 CA &amp; CO ADMT notice cliff on Jan 1, 2027</h3>
           <p class="finding-impact">Enterprise HR buyers stall Q1 renewals without documented pre-decision notice and human-review opt-out proofs.</p>
           <div class="finding-severity-track" aria-hidden="true">
             <div class="finding-severity-bar severity-high"></div>
@@ -2363,7 +2369,7 @@
         <div class="buyout-top">
           <div class="buyout-copy">
             <p class="buyout-eyebrow">Immediate Deployment &amp; IP Acquisition</p>
-            <h2 class="buyout-heading">Lock Exclusive Rights Before Monday Close</h2>
+            <h2 class="buyout-heading">Lock Exclusive Rights Before the Jan 1, 2027 ADMT Date</h2>
             <p class="buyout-desc">Deploy this interactive diagnostic on your custom domain in under 10 minutes with zero backend dependencies, or acquire 100% exclusive white-label source IP.</p>
           </div>
 
@@ -2384,7 +2390,7 @@
             Corporate Card Stripe Lock
           </a>
           <button type="button" id="btn-wire-modal" class="btn btn-secondary">
-            Monday Fedwire IP Transfer
+            Wire Transfer (on request)
           </button>
           <button type="button" id="btn-export-preview" class="btn btn-ghost">
             Download Executive Brief
@@ -2393,6 +2399,21 @@
       </div>
     </section>
   </main>
+
+  <!-- studio 2026-12-13: trust strip. Lines with data-trust-placeholder stay hidden until Iggy gives the wording; then fill the {{...}} and remove "hidden" and "data-trust-placeholder". Gate: grep -n '{{' index.html shows only these hidden lines. -->
+  <section class="trust-strip" aria-labelledby="trust-heading">
+    <div class="container">
+      <h2 id="trust-heading">Terms of sale</h2>
+      <ul>
+        <li>Sold by Toolyard. Card and ACH payments are processed by Stripe; the seller name on the Stripe checkout is Toolyard.</li>
+        <li data-trust-placeholder hidden>Support: {{SUPPORT_EMAIL}}.</li>
+        <li data-trust-placeholder hidden>You receive: {{FILE_LIST_FROM_THE_REAL_ZIP}}, delivered by {{DELIVERY_METHOD}} within {{DELIVERY_TIME}}.</li>
+        <li data-trust-placeholder hidden>Rights: {{EXCLUSIVITY_TERMS_IN_IGGYS_WORDS}}. Have your counsel read them.</li>
+        <li data-trust-placeholder hidden>Refund: {{REFUND_POLICY}}.</li>
+        <li>Not legal advice. Calculator inputs are illustrative defaults, not the company's data.</li>
+      </ul>
+    </div>
+  </section>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -2406,7 +2427,7 @@
     <div class="modal-dialog">
       <div class="modal-header">
         <div>
-          <h2 id="wire-modal-title" class="modal-title">Monday Fedwire IP Transfer</h2>
+          <h2 id="wire-modal-title" class="modal-title">Wire Transfer (on request)</h2>
         </div>
         <button type="button" class="modal-close" data-close-wire-modal aria-label="Close Fedwire modal">&times;</button>
       </div>
@@ -2423,29 +2444,10 @@
       </div>
 
       <div class="wire-details-list">
+        <!-- studio 2026-12-13: named beneficiary, bank and Monday deadline removed (no source). Wire details only after a signed LOI; Iggy supplies them by hand. -->
         <div class="wire-row">
-          <span class="wire-row-key">Beneficiary</span>
-          <span class="wire-row-val">TrojanBlitz IP Holdings LLC</span>
-        </div>
-        <div class="wire-row">
-          <span class="wire-row-key">Settlement Bank</span>
-          <span class="wire-row-val">Mercury / Column N.A. (San Francisco, CA)</span>
-        </div>
-        <div class="wire-row">
-          <span class="wire-row-key">Fedwire ABA Routing</span>
-          <span class="wire-row-val">REPLACE_WITH_FEDWIRE_ROUTING</span>
-        </div>
-        <div class="wire-row">
-          <span class="wire-row-key">Account Number</span>
-          <span class="wire-row-val">REPLACE_WITH_ACCOUNT_NUMBER</span>
-        </div>
-        <div class="wire-row">
-          <span class="wire-row-key">Reference Memo</span>
-          <span class="wire-row-val">IP-ASSIGNMENT-20261214</span>
-        </div>
-        <div class="wire-row">
-          <span class="wire-row-key">Settlement Window</span>
-          <span class="wire-row-val">Monday, Dec 14, 2026 · 5:30 PM CST</span>
+          <span class="wire-row-key">Wire details</span>
+          <span class="wire-row-val">Sent on request after a signed letter of intent (LOI). Reply to the email that sent you this page.</span>
         </div>
       </div>
 
@@ -2470,7 +2472,7 @@
 
     <div class="warroom-body">
       <div class="warroom-panel">
-        <h3 class="warroom-panel-title">$47,000 Monday Close Tracker</h3>
+        <h3 class="warroom-panel-title">$47,000 Close Tracker</h3>
         <div class="progress-stats">
           <span id="pipeline-cleared">$0</span>
           <span id="pipeline-count">0 / 25 Closed</span>

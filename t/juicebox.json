@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "juicebox",
+      "company": "Juicebox",
+      "vertical": "CA CCPA ADMT & Colorado ADMT Act (Jan 1, 2027)",
+      "accent": "#6A2F8D",
+      "priceTier": 15000,
+      "buyoutPrice": 47000,
+      "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+      "headline": "Autonomous Recruiting Agent ADMT & Enterprise Governance Bench",
+      "subhead": "Interactive CA/CO ADMT scope estimator and autonomous-agent ROI calculator engineered for Juicebox Business and enterprise talent acquisition buyers.",
+      "defaults": {
+        "seats": 210,
+        "monthlySpend": 68000,
+        "manualHours": 165,
+        "riskExposure": 89
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "Autonomous Juicebox Agents trigger Jan 1, 2027 CA/CO ADMT scrutiny",
+          "impact": "Fortune 100 and enterprise buyers deploying autonomous outbound/shortlisting agents require transparent ADMT pre-decision governance proofs."
+        },
+        {
+          "severity": "Medium",
+          "title": "Business tier & SOC 2 reports require manual email to sales@juicebox.work",
+          "impact": "Self-serve Starter/Growth pricing is clear, but enterprise security & ADMT diligence still stalls behind manual email back-and-forth."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "Drop-In Enterprise ADMT & Agent-ROI Trust Portal",
+          "impact": "Embeds alongside Juicebox's Trust & AI Audit Center to convert enterprise legal/TA visitors into qualified Business deals."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "paraform",
+      "company": "Paraform",
+      "vertical": "CA CCPA ADMT & Colorado ADMT Act (Jan 1, 2027)",
+      "accent": "#1E3A8A",
+      "priceTier": 15000,
+      "buyoutPrice": 45000,
+      "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+      "headline": "Human-in-the-Loop AI Recruiting & ADMT Compliance Workbench",
+      "subhead": "Interactive placement-fee ROI calculator and Jan 1 CA/CO ADMT human-oversight proof built for Paraform's enterprise hiring teams.",
+      "defaults": {
+        "seats": 160,
+        "monthlySpend": 85000,
+        "manualHours": 140,
+        "riskExposure": 84
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "Custom AI candidate-matching agents face Jan 1, 2027 CA/CO ADMT rules",
+          "impact": "Enterprise buyers using Paraform's AI matching + recruiter network need structured documentation proving human-in-the-loop oversight."
+        },
+        {
+          "severity": "Medium",
+          "title": "/pricing, /security, and /trust return 404 on paraform.com",
+          "impact": "Homepage highlights SOC 2 and 3x faster hiring, but prospects lack a self-serve fee/ROI estimator or public compliance readiness page."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "Standalone Hiring ROI & ADMT Human-Oversight Calculator",
+          "impact": "Quantifies 25%-fee-on-hire economics vs. retained search while arming legal reviewers with instant ADMT compliance proofs."
+        }
+      ]
+    }
+  ]
+}

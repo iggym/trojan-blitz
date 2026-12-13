@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "bland",
+      "company": "Bland AI",
+      "vertical": "CA AB 1609, CO Voice-Bot Disclosure & FedRAMP 20x",
+      "accent": "#1F3A5F",
+      "priceTier": 15000,
+      "buyoutPrice": 45000,
+      "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+      "headline": "Enterprise AI Voice-Agent Disclosure & Call-Center TCO Bench",
+      "subhead": "Interactive CA AB 1609 / CO voice-bot disclosure mapper and inbound/outbound call-volume TCO simulator engineered for Bland AI's enterprise buyers.",
+      "defaults": {
+        "seats": 225,
+        "monthlySpend": 88000,
+        "manualHours": 180,
+        "riskExposure": 91
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "Human-like AI phone agents face Jan 1, 2027 CA/CO disclosure enforcement",
+          "impact": "High-volume inbound and outbound voice deployments require auditable AI-identity disclosures and escalation guardrails across US states."
+        },
+        {
+          "severity": "Medium",
+          "title": "/trust returns 404 despite strong FedRAMP, SOC 2 & HIPAA marks on /security",
+          "impact": "Enterprise contact-center leaders lack a self-serve call-volume TCO & regulatory-readiness bench to share with legal and procurement."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "Standalone Voice-AI Compliance & Contact-Center Savings Bench",
+          "impact": "Turns Bland AI's FedRAMP 20x + enterprise security posture into a high-converting interactive executive brief."
+        }
+      ]
+    }
+  ]
+}

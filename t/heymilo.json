@@ -1,0 +1,41 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "revenueGoal": 47000,
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "heymilo",
+      "company": "HeyMilo",
+      "vertical": "CA CCPA ADMT, CO ADMT Act & NYC LL144 (Jan 1, 2027)",
+      "accent": "#003EDB",
+      "priceTier": 12000,
+      "buyoutPrice": 36000,
+      "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
+      "headline": "Multi-State AI Interview Bias-Audit & ADMT Expansion Bench",
+      "subhead": "Interactive CA/CO/NYC multi-state screening compliance mapper and staffing-volume ROI calculator built for HeyMilo's enterprise pipeline.",
+      "defaults": {
+        "seats": 150,
+        "monthlySpend": 54000,
+        "manualHours": 170,
+        "riskExposure": 87
+      },
+      "findings": [
+        {
+          "severity": "High",
+          "title": "NYC LL144 bias audit must expand to CA/CO ADMT rules on Jan 1, 2027",
+          "impact": "HeyMilo already links a Warden AI bias audit on /pricing, but multi-state staffing buyers now demand CA pre-decision notice & CO impact proofs."
+        },
+        {
+          "severity": "Medium",
+          "title": "/security and /trust return 404; enterprise volume pricing gates behind demo",
+          "impact": "High-volume staffing agencies cannot model per-interview economics or download a multi-state compliance summary self-serve."
+        },
+        {
+          "severity": "Quick Win",
+          "title": "Interactive 50-State AI Interview Compliance & Volume Calculator",
+          "impact": "Extends HeyMilo's Warden AI trust edge into a live enterprise conversion workbench before Monday close."
+        }
+      ]
+    }
+  ]
+}
