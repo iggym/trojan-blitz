@@ -1,39 +1,27 @@
 {
   "deadlineIso": "2027-01-01T06:00:00Z",
-  "revenueGoal": 47000,
   "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
   "targets": [
     {
       "slug": "paramify",
       "company": "Paramify",
-      "vertical": "Mandatory FedRAMP CR26 & Rev 5/20x Transition (Jan 1, 2027)",
-      "accent": "#1D4ED8",
+      "vertical": "Readiness calculator template",
+      "accent": "#635BFF",
       "priceTier": 12000,
-      "buyoutPrice": 40000,
       "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
-      "headline": "FedRAMP CR26 & Rev 5-to-20x ATO Acceleration Workbench",
-      "subhead": "Interactive Jan 1, 2027 FedRAMP CR26 readiness calculator and OSCAL SSP labor-savings estimator tailored for Paramify's federal cloud buyers.",
+      "headline": "Readiness Calculator Template",
+      "subhead": "A page built as a template for Paramify: a calculator with round placeholder numbers. Change them to yours. Not legal advice.",
       "defaults": {
-        "seats": 180,
-        "monthlySpend": 82000,
-        "manualHours": 215,
-        "riskExposure": 89
+        "seats": 200,
+        "monthlySpend": 50000,
+        "manualHours": 100,
+        "riskExposure": 50
       },
       "findings": [
         {
-          "severity": "High",
-          "title": "Mandatory FedRAMP CR26 transition window opens Jan 1, 2027",
-          "impact": "Cloud service providers maintaining Rev 5 packages or moving to FedRAMP 20x face tight evidence-automation deadlines."
-        },
-        {
-          "severity": "Medium",
-          "title": "Homepage routes CSPs to Schedule Demo without a live SSP cost calculator",
-          "impact": "Paramify publishes an SSP cost article, but federal CISOs cannot interactively model their own 800-page SSP labor savings self-serve."
-        },
-        {
-          "severity": "Quick Win",
-          "title": "Zero-Backend FedRAMP CR26 Gap & OSCAL ROI Workbench",
-          "impact": "Deploys on paramify.com with zero external backend—ideal for federal agency briefings and 3PAO partner co-selling."
+          "severity": "Note",
+          "title": "This page is a template",
+          "impact": "The starting numbers are round placeholders, not anyone's data. Change them to yours. Not legal advice."
         }
       ]
     }

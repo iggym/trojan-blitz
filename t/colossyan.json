@@ -1,39 +1,27 @@
 {
   "deadlineIso": "2027-01-01T06:00:00Z",
-  "revenueGoal": 47000,
   "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
   "targets": [
     {
       "slug": "colossyan",
       "company": "Colossyan",
-      "vertical": "EU AI Act Art. 50(2) & Enterprise L&D Provenance",
-      "accent": "#11174F",
+      "vertical": "Readiness calculator template",
+      "accent": "#635BFF",
       "priceTier": 12000,
-      "buyoutPrice": 38000,
       "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
-      "headline": "Enterprise L&D Avatar Art. 50(2) & Localization ROI Bench",
-      "subhead": "Interactive EU AI Act Article 50(2) compliance readiness scorer and training-video localization calculator built for Colossyan's EU/US enterprise buyers.",
+      "headline": "Readiness Calculator Template",
+      "subhead": "A page built as a template for Colossyan: a calculator with round placeholder numbers. Change them to yours. Not legal advice.",
       "defaults": {
-        "seats": 145,
-        "monthlySpend": 52000,
-        "manualHours": 140,
-        "riskExposure": 86
+        "seats": 200,
+        "monthlySpend": 50000,
+        "manualHours": 100,
+        "riskExposure": 50
       },
       "findings": [
         {
-          "severity": "High",
-          "title": "EU-headquartered enterprise L&D avatars face active Art. 50(2) enforcement",
-          "impact": "European corporate training teams deploying AI presenters (Porsche, Vodafone, global L&D) require documented synthetic-media marking proofs."
-        },
-        {
-          "severity": "Medium",
-          "title": "/security and /trust list SOC 2/ISO 27001/GDPR, but no Art. 50(2) tool",
-          "impact": "Enterprise pricing routes to Contact Sales / Book a Demo without an interactive localization-ROI or AI-Act disclosure estimator."
-        },
-        {
-          "severity": "Quick Win",
-          "title": "Self-Serve L&D Localization ROI & Art. 50(2) Readiness Tool",
-          "impact": "Deploys as a standalone single-file HTML asset for Colossyan's enterprise L&D sales and trust center."
+          "severity": "Note",
+          "title": "This page is a template",
+          "impact": "The starting numbers are round placeholders, not anyone's data. Change them to yours. Not legal advice."
         }
       ]
     }

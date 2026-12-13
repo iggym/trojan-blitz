@@ -1,39 +1,27 @@
 {
   "deadlineIso": "2027-01-01T06:00:00Z",
-  "revenueGoal": 47000,
   "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
   "targets": [
     {
       "slug": "pqshield",
       "company": "PQShield",
-      "vertical": "EU PQC Inventory (End-2026) & NIST ML-KEM / ML-DSA",
-      "accent": "#7A00DF",
+      "vertical": "Readiness calculator template",
+      "accent": "#635BFF",
       "priceTier": 15000,
-      "buyoutPrice": 47000,
       "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
-      "headline": "End-2026 EU PQC Inventory & Cryptographic Migration Bench",
-      "subhead": "Interactive EU NIS Cooperation Group PQC inventory scorer and NIST IR 8547 RSA/ECC transition estimator built for PQShield's CISO & silicon pipeline.",
+      "headline": "Readiness Calculator Template",
+      "subhead": "A page built as a template for PQShield: a calculator with round placeholder numbers. Change them to yours. Not legal advice.",
       "defaults": {
-        "seats": 290,
-        "monthlySpend": 105000,
-        "manualHours": 175,
-        "riskExposure": 88
+        "seats": 200,
+        "monthlySpend": 50000,
+        "manualHours": 100,
+        "riskExposure": 50
       },
       "findings": [
         {
-          "severity": "High",
-          "title": "EU PQC cryptographic inventory & pilot deadline hits Dec 31, 2026",
-          "impact": "European banks, telecoms, and OEMs must document vulnerable RSA/ECC assets and pilot ML-KEM/ML-DSA migrations immediately."
-        },
-        {
-          "severity": "Medium",
-          "title": "/pricing returns 404; /security & /trust lack an interactive PQC scorer",
-          "impact": "Visiting CISOs and hardware architects cannot quantify harvest-now-decrypt-later exposure or migration timelines without a sales call."
-        },
-        {
-          "severity": "Quick Win",
-          "title": "Client-Side PQC Exposure & Hybrid-TLS Migration Calculator",
-          "impact": "100% browser-local executive diagnostic—zero sensitive cryptographic inventory data ever leaves the CISO's machine."
+          "severity": "Note",
+          "title": "This page is a template",
+          "impact": "The starting numbers are round placeholders, not anyone's data. Change them to yours. Not legal advice."
         }
       ]
     }

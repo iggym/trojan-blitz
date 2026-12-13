@@ -1,39 +1,27 @@
 {
   "deadlineIso": "2027-01-01T06:00:00Z",
-  "revenueGoal": 47000,
   "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
   "targets": [
     {
       "slug": "thoropass",
       "company": "Thoropass",
-      "vertical": "NYDFS 23 NYCRR 500 CY2026 & Multi-Framework Audit",
-      "accent": "#4E2FE5",
+      "vertical": "Readiness calculator template",
+      "accent": "#635BFF",
       "priceTier": 15000,
-      "buyoutPrice": 47000,
       "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
-      "headline": "NYDFS Part 500 CY2026 & Multi-Framework Overlap Workbench",
-      "subhead": "Interactive audit-cost overlap calculator and CY2026 NYDFS MFA/inventory readiness bench engineered for Thoropass's fintech and enterprise GRC pipeline.",
+      "headline": "Readiness Calculator Template",
+      "subhead": "A page built as a template for Thoropass: a calculator with round placeholder numbers. Change them to yours. Not legal advice.",
       "defaults": {
-        "seats": 250,
-        "monthlySpend": 86000,
-        "manualHours": 195,
-        "riskExposure": 85
+        "seats": 200,
+        "monthlySpend": 50000,
+        "manualHours": 100,
+        "riskExposure": 50
       },
       "findings": [
         {
-          "severity": "High",
-          "title": "First full-year NYDFS Part 500 MFA & asset-inventory filing covers CY2026",
-          "impact": "NY-regulated fintechs and insurers must consolidate CY2026 audit evidence starting Jan 2, 2027 ahead of April 15 CISO certification."
-        },
-        {
-          "severity": "Medium",
-          "title": "/pricing publishes no dollar figures; /security and /trust return 404",
-          "impact": "High-CPC compliance search traffic bounces off static demo walls without quantifying combined platform + in-house auditor savings."
-        },
-        {
-          "severity": "Quick Win",
-          "title": "Turnkey 2027 Multi-Framework & NYDFS Overlap Calculator",
-          "impact": "Unifies SOC 2, ISO 27001, HIPAA, GDPR, and NYDFS 500 overlap in a zero-backend top-of-funnel growth asset."
+          "severity": "Note",
+          "title": "This page is a template",
+          "impact": "The starting numbers are round placeholders, not anyone's data. Change them to yours. Not legal advice."
         }
       ]
     }

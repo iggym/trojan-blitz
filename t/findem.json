@@ -1,39 +1,32 @@
 {
   "deadlineIso": "2027-01-01T06:00:00Z",
-  "revenueGoal": 47000,
   "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
   "targets": [
     {
       "slug": "findem",
       "company": "Findem",
-      "vertical": "CA CCPA ADMT & Enterprise Talent AI (Jan 1, 2027)",
-      "accent": "#5B3FA8",
+      "vertical": "ADMT dates (see the notes)",
+      "accent": "#635BFF",
       "priceTier": 15000,
-      "buyoutPrice": 47000,
       "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
-      "headline": "Findem Studio & AI Screening ADMT Governance Workbench",
-      "subhead": "Interactive enterprise 3D-data ROI modeler and Jan 1, 2027 CA/CO ADMT compliance bench built for Findem's mid-market and Fortune 500 buyers.",
+      "headline": "ADMT Dates and Readiness Calculator",
+      "subhead": "A page built as a template for Findem: a calculator with round placeholder numbers. Change them to yours. Not legal advice.",
       "defaults": {
-        "seats": 280,
-        "monthlySpend": 95000,
-        "manualHours": 210,
-        "riskExposure": 90
+        "seats": 200,
+        "monthlySpend": 50000,
+        "manualHours": 100,
+        "riskExposure": 50
       },
       "findings": [
         {
-          "severity": "High",
-          "title": "AI Video Interviews, Proctoring & Screening Agents hit Jan 1 ADMT rules",
-          "impact": "Enterprise buyers evaluating Findem's multi-agent recruiting suite require concrete CA/CO ADMT notice and adverse-action governance proofs."
+          "severity": "Note",
+          "title": "ADMT-specific duties start Jan 1, 2027 according to Gouchev Law (Dec 9, 2026) and Wiley (Dec 9, 2026)",
+          "impact": "Primary pages read Dec 13, 2026: the CPPA Final Statement of Reasons (CA) and the Colorado General Assembly SB26-189 summary also give Jan 1, 2027. Whether a company or product is in scope is a legal question. Check with counsel. Not legal advice."
         },
         {
-          "severity": "Medium",
-          "title": "/pricing hides all dollar figures; /security and /trust return 404",
-          "impact": "Every pricing and product flow funnels to Request a Demo, adding weeks of friction to enterprise procurement and legal review."
-        },
-        {
-          "severity": "Quick Win",
-          "title": "Zero-Backend Talent AI ROI & ADMT Readiness Portal",
-          "impact": "Deploys as a white-label single-file web asset alongside Findem Studio to capture and qualify enterprise TA leaders."
+          "severity": "Note",
+          "title": "This page is a template",
+          "impact": "The starting numbers are round placeholders, not anyone's data. Change them to yours. Not legal advice."
         }
       ]
     }

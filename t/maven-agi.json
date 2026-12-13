@@ -1,39 +1,27 @@
 {
   "deadlineIso": "2027-01-01T06:00:00Z",
-  "revenueGoal": 47000,
   "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
   "targets": [
     {
       "slug": "maven-agi",
       "company": "Maven AGI",
-      "vertical": "CA AB 1609 & CO Chatbot Safety Act (Jan 1, 2027)",
-      "accent": "#732FB8",
+      "vertical": "Readiness calculator template",
+      "accent": "#635BFF",
       "priceTier": 15000,
-      "buyoutPrice": 47000,
       "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
-      "headline": "Jan 1 Conversational AI Disclosure & Support Deflection Bench",
-      "subhead": "Interactive CA AB 1609 / CO Chatbot Safety Act disclosure mapper and ticket-resolution ROI workbench built for Maven AGI's enterprise CX buyers.",
+      "headline": "Readiness Calculator Template",
+      "subhead": "A page built as a template for Maven AGI: a calculator with round placeholder numbers. Change them to yours. Not legal advice.",
       "defaults": {
-        "seats": 260,
-        "monthlySpend": 92000,
-        "manualHours": 190,
-        "riskExposure": 88
+        "seats": 200,
+        "monthlySpend": 50000,
+        "manualHours": 100,
+        "riskExposure": 50
       },
       "findings": [
         {
-          "severity": "High",
-          "title": "CA AB 1609 & CO Chatbot Safety rules bind autonomous CX agents Jan 1, 2027",
-          "impact": "Enterprise brands resolving 90%+ of support tickets autonomously need auditable bot-disclosure and human-escalation controls on day one."
-        },
-        {
-          "severity": "Medium",
-          "title": "/pricing returns 404 on mavenagi.com; all buying paths route to Book a Demo",
-          "impact": "While /trust covers SOC 2/ISO/HIPAA/GDPR, VP CX buyers lack a transparent pricing/compliance estimator to justify $100k+ contracts."
-        },
-        {
-          "severity": "Quick Win",
-          "title": "50-State Chatbot Disclosure & Ticket-Deflection ROI Bench",
-          "impact": "White-label single-file HTML asset that arms enterprise champions with CFO math and legal-ready AB 1609 proofs."
+          "severity": "Note",
+          "title": "This page is a template",
+          "impact": "The starting numbers are round placeholders, not anyone's data. Change them to yours. Not legal advice."
         }
       ]
     }

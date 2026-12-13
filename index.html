@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Executive Readiness &amp; ROI Diagnostic</title>
+  <title>Readiness Calculator (illustrative)</title>
   <meta name="description" content="Zero-backend executive compliance, operational waste, and 90-day recoverable value diagnostic workbench.">
   <link rel="icon" href="data:,">
   <style>
@@ -1647,233 +1647,7 @@
       text-align: center;
     }
 
-    /* WARROOM_CSS_START */
-    #btn-toggle-warroom {
-      position: fixed;
-      left: 20px;
-      bottom: 20px;
-      z-index: 110;
-      min-height: 44px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--ink-primary);
-      color: #FFFFFF;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 8px 24px rgba(10, 37, 64, 0.22);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    #btn-toggle-warroom:hover {
-      background: #13355A;
-    }
-
-    #warroom-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: min(700px, 100vw);
-      z-index: 100;
-      background: var(--surface-primary);
-      border-left: 1px solid var(--border-hairline);
-      box-shadow: -16px 0 48px rgba(10, 37, 64, 0.16);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .warroom-header {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border-hairline);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--surface-subtle);
-      flex-wrap: wrap;
-    }
-
-    .warroom-title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .warroom-title {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    #countdown-clock {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #FEF2F2;
-      color: #B91C1C;
-      border: 1px solid #FECACA;
-      font-size: 12.5px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .warroom-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-
-    .warroom-panel {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .warroom-panel-title {
-      margin: 0;
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-    }
-
-    .progress-stats {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    #pipeline-cleared {
-      font-size: 1.375rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    #pipeline-count {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: #E5E7EB;
-      overflow: hidden;
-    }
-
-    #pipeline-progress-bar {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: var(--brand-accent);
-      transition: width 0.3s ease;
-    }
-
-    .warroom-controls-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .warroom-select,
-    .warroom-input,
-    .warroom-textarea {
-      width: 100%;
-      font-family: var(--font-sans);
-      font-size: 13.5px;
-      color: var(--ink-primary);
-      background: var(--surface-primary);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      min-height: 44px;
-    }
-
-    .warroom-textarea {
-      min-height: 110px;
-      resize: vertical;
-      line-height: 1.5;
-      font-size: 13px;
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-sm);
-      background: var(--surface-primary);
-    }
-
-    .pipeline-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      min-width: 540px;
-    }
-
-    .pipeline-table th,
-    .pipeline-table td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border-hairline);
-      vertical-align: middle;
-    }
-
-    .pipeline-table th {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-muted);
-      background: var(--surface-subtle);
-    }
-
-    .pipeline-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .form-field-full {
-      grid-column: 1 / -1;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
-    /* WARROOM_CSS_END */
+    .finding-severity-track { display: none; }
 
     /* Responsive Breakpoints (1024px / 768px / 390px Mobile) */
     @media (max-width: 1024px) {
@@ -2034,23 +1808,23 @@
     <div class="container topbar-inner">
       <div class="brand-identity">
         <span class="brand-mark" aria-hidden="true">TB</span>
-        <span id="brand-name">Archetype 01 — AI Recruiting &amp; Talent Screening SaaS</span>
+        <span id="brand-name">Your company</span>
       </div>
-      <span id="brand-badge">CA CCPA ADMT &amp; Colorado ADMT Act (Jan 1, 2027)</span>
+      <span id="brand-badge">Readiness calculator template</span>
     </div>
   </header>
 
   <section class="hero">
     <div class="container">
-      <p class="hero-eyebrow">Executive Readiness &amp; ROI Diagnostic</p>
-      <h1 id="brand-headline">Jan 1 ADMT Notice &amp; Adverse-Decision Compliance Bench</h1>
-      <p id="brand-subhead">Pre-built pre-decision disclosure, human-review workflow, and buyer readiness calculator engineered for automated hiring platforms.</p>
+      <p class="hero-eyebrow">Readiness calculator (illustrative)</p>
+      <h1 id="brand-headline">Readiness Calculator Template</h1>
+      <p id="brand-subhead">A calculator with round placeholder numbers. Change them to yours. Not legal advice.</p>
       <div class="hero-trust-strip">
         <span class="hero-trust-item">
           <svg class="hero-trust-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd" />
           </svg>
-          100% Client-Side Execution (Zero Data Exfiltration)
+          Calculator runs in your browser
         </span>
         <span class="hero-trust-item">
           <svg class="hero-trust-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -2063,7 +1837,7 @@
             <path d="M10.75 2.75a.75.75 0 00-1.5 0v8.614L6.295 8.235a.75.75 0 10-1.09 1.03l4.25 4.5a.75.75 0 001.09 0l4.25-4.5a.75.75 0 00-1.09-1.03l-2.955 3.129V2.75z" />
             <path d="M3.5 12.75a.75.75 0 00-1.5 0v2.5A2.75 2.75 0 004.75 18h10.5A2.75 2.75 0 0018 15.25v-2.5a.75.75 0 00-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5z" />
           </svg>
-          Turnkey White-Label IP Package
+          Single-file page
         </span>
       </div>
     </div>
@@ -2073,9 +1847,9 @@
     <section aria-labelledby="workbench-heading">
       <div class="section-header">
         <div>
-          <h2 id="workbench-heading" class="section-title">Interactive Exposure &amp; Recovery Model</h2>
-          <p class="section-subtitle">Calibrate live operational volume to quantify annualized friction, 90-day recoverable value, and payback velocity.</p>
-          <p class="section-subtitle" data-illustrative-note><strong>Illustrative defaults.</strong> The starting values are not the company's data. Change them to yours; the results are a model, not a forecast.</p>
+          <h2 id="workbench-heading" class="section-title">Illustrative Cost Model</h2>
+          <p class="section-subtitle">Move the sliders to see an illustrative annual cost, 90-day recovery and payback. Round assumptions: $100 per hour, 15% of spend, $200 per seat, 70% capture. Our assumptions, not anyone's data.</p>
+          <p class="section-subtitle" data-illustrative-note><strong>Round placeholders.</strong> The starting values (200 seats, $50,000 a month, 100 hours) are not the company's data. Change them to yours; the results are a model, not a forecast.</p>
         </div>
       </div>
 
@@ -2134,7 +1908,7 @@
 
             <div class="slider-group">
               <div class="slider-header">
-                <label class="slider-label" for="slider-risk-exposure">Regulatory &amp; Deal-Stall Exposure</label>
+                <label class="slider-label" for="slider-risk-exposure">Exposure setting (illustrative)</label>
                 <span class="slider-readout" data-metric-display="riskExposure">88 / 100</span>
               </div>
               <div class="slider-track-wrap" style="--slider-pct: 86.7%;">
@@ -2152,27 +1926,27 @@
         <div class="kpi-column">
           <div class="kpi-grid">
             <div class="kpi-card sheen-card">
-              <span class="kpi-label">Annualized Inefficiency &amp; Exposure</span>
+              <span class="kpi-label">Illustrative annual cost</span>
               <div class="kpi-value" id="kpi-annual-waste">$0</div>
-              <span class="kpi-caption">Combined compliance labor, tooling drag, and delayed enterprise closes.</span>
+              <span class="kpi-caption">Labor at $100 per hour, 15% of spend and $200 per seat. Round assumptions.</span>
             </div>
 
             <div class="kpi-card kpi-card-featured sheen-card">
-              <span class="kpi-label">90-Day Recoverable Value</span>
+              <span class="kpi-label">Illustrative 90-day recovery</span>
               <div class="kpi-value" id="kpi-90d-recovery">$0</div>
-              <span class="kpi-caption">Projected Q1 reclamation via self-serve buyer readiness automation.</span>
+              <span class="kpi-caption">70% assumed capture of a quarter of the annual cost.</span>
             </div>
 
             <div class="kpi-card sheen-card" id="kpi-payback-card">
-              <span class="kpi-label">Projected Payback Period</span>
+              <span class="kpi-label">Illustrative payback</span>
               <div class="kpi-value" id="kpi-payback-days">0 Days</div>
-              <span class="kpi-caption">Time to recover full deployment investment against daily reclaim rate.</span>
+              <span class="kpi-caption">Price divided by the daily illustrative recovery. Not a forecast.</span>
             </div>
 
             <div class="kpi-card sheen-card">
-              <span class="kpi-label">Compliance &amp; Execution Risk Score</span>
+              <span class="kpi-label">Exposure setting</span>
               <div class="kpi-value" id="kpi-risk-score">88 / 100</div>
-              <span class="kpi-caption">Composite audit readiness and statutory enforcement exposure index.</span>
+              <span class="kpi-caption">Echoes the exposure slider. Not a legal or audit rating.</span>
             </div>
           </div>
 
@@ -2205,8 +1979,8 @@
     <section aria-labelledby="viz-heading" class="viz-section">
       <div class="section-header">
         <div>
-          <h2 id="viz-heading" class="section-title">12-Month Trajectory, Exposure &amp; ROI Attribution</h2>
-          <p class="section-subtitle">Synchronized projection modeling cumulative status-quo burn against automated recovery and acquisition payback.</p>
+          <h2 id="viz-heading" class="section-title">12-Month Illustration</h2>
+          <p class="section-subtitle">An illustration built from the same round assumptions. Not a forecast.</p>
         </div>
       </div>
 
@@ -2214,7 +1988,7 @@
         <article id="viz-trajectory" class="viz-card viz-card-wide sheen-card">
           <div class="viz-card-header">
             <div>
-              <h3 class="viz-card-title">12-Month Cumulative Waste vs. Recovery</h3>
+              <h3 class="viz-card-title">12-Month Cumulative Cost vs. Recovery (illustrative)</h3>
               <p class="viz-card-subtitle">Status Quo Burn vs. Post-Deployment Recovery · Hover or scrub to inspect monthly delta</p>
             </div>
             <div class="viz-legend" aria-label="Chart legend">
@@ -2228,7 +2002,7 @@
               </span>
               <span class="viz-legend-item">
                 <span class="viz-legend-dot viz-dot-cliff" aria-hidden="true"></span>
-                90-Day / Jan 1 Cliff
+                Month 3 (90 days)
               </span>
             </div>
           </div>
@@ -2266,8 +2040,8 @@
         <article id="viz-risk-gauge" class="viz-card sheen-card">
           <div class="viz-card-header">
             <div>
-              <h3 class="viz-card-title">Compliance &amp; Exposure Gauge</h3>
-              <p class="viz-card-subtitle">Weighted statutory &amp; deal-stall index</p>
+              <h3 class="viz-card-title">Exposure Setting Gauge</h3>
+              <p class="viz-card-subtitle">Echoes the slider; not a legal rating</p>
             </div>
           </div>
           <div class="viz-canvas-wrap viz-gauge-wrap">
@@ -2288,16 +2062,16 @@
         <article id="viz-roi-waterfall" class="viz-card viz-card-full sheen-card">
           <div class="viz-card-header">
             <div>
-              <h3 class="viz-card-title">Payback &amp; ROI Attribution Waterfall</h3>
-              <p class="viz-card-subtitle">Turnkey deployment cost contrasted against 90-day capture and annualized recoverable value</p>
+              <h3 class="viz-card-title">Illustrative Payback Waterfall</h3>
+              <p class="viz-card-subtitle">Price contrasted against the illustrative 90-day and annual recovery</p>
             </div>
-            <span class="viz-roi-badge tabular-nums">Year-1 ROI Multiple</span>
+            <span class="viz-roi-badge tabular-nums">Illustrative ratio</span>
           </div>
           <div class="viz-canvas-wrap viz-waterfall-wrap">
             <div class="waterfall-list">
               <div class="waterfall-row">
                 <div class="waterfall-meta">
-                  <span class="waterfall-label">Turnkey Acquisition Cost</span>
+                  <span class="waterfall-label">Price</span>
                   <span class="waterfall-value tabular-nums">$15,000</span>
                 </div>
                 <div class="waterfall-track">
@@ -2306,7 +2080,7 @@
               </div>
               <div class="waterfall-row">
                 <div class="waterfall-meta">
-                  <span class="waterfall-label">90-Day Recoverable Value</span>
+                  <span class="waterfall-label">Illustrative 90-day recovery</span>
                   <span class="waterfall-value tabular-nums">$105,345</span>
                 </div>
                 <div class="waterfall-track">
@@ -2315,7 +2089,7 @@
               </div>
               <div class="waterfall-row">
                 <div class="waterfall-meta">
-                  <span class="waterfall-label">Annualized Recoverable Exposure</span>
+                  <span class="waterfall-label">Illustrative annual recovery</span>
                   <span class="waterfall-value tabular-nums">$585,252</span>
                 </div>
                 <div class="waterfall-track">
@@ -2331,70 +2105,41 @@
     <section aria-labelledby="findings-heading">
       <div class="section-header">
         <div>
-          <h2 id="findings-heading" class="section-title">Public Findings &amp; Remediation Roadmap</h2>
-          <p class="section-subtitle">Target-specific regulatory triggers and immediate zero-backend conversion quick wins.</p>
+          <h2 id="findings-heading" class="section-title">Notes</h2>
+          <p class="section-subtitle">Dated, sourced notes only. Nothing here is a claim about any company.</p>
         </div>
       </div>
 
       <div id="findings-list">
         <article class="finding-card sheen-card">
-          <span class="finding-badge severity-high">High</span>
-          <h3 class="finding-title">Jan 1, 2027 CA &amp; CO ADMT notice cliff on Jan 1, 2027</h3>
-          <p class="finding-impact">Enterprise HR buyers stall Q1 renewals without documented pre-decision notice and human-review opt-out proofs.</p>
-          <div class="finding-severity-track" aria-hidden="true">
-            <div class="finding-severity-bar severity-high"></div>
-          </div>
-        </article>
-        <article class="finding-card sheen-card">
-          <span class="finding-badge severity-medium">Medium</span>
-          <h3 class="finding-title">No interactive customer compliance estimator on pricing page</h3>
-          <p class="finding-impact">Legal teams spend 3-4 weeks emailing sales for Colorado/California ADMT scope answers.</p>
-          <div class="finding-severity-track" aria-hidden="true">
-            <div class="finding-severity-bar severity-medium"></div>
-          </div>
-        </article>
-        <article class="finding-card sheen-card">
-          <span class="finding-badge severity-quick-win">Quick Win</span>
-          <h3 class="finding-title">Zero-backend ADMT Readiness &amp; Notice Generator</h3>
-          <p class="finding-impact">White-label embed deploys on your docs subdomain in 10 minutes with full IP ownership.</p>
-          <div class="finding-severity-track" aria-hidden="true">
-            <div class="finding-severity-bar severity-quick-win"></div>
-          </div>
+          <span class="finding-badge severity-medium">Note</span>
+          <h3 class="finding-title">This page is a template</h3>
+          <p class="finding-impact">The starting numbers are round placeholders, not anyone's data. Change them to yours. Not legal advice.</p>
         </article>
       </div>
     </section>
 
-    <section aria-label="Executive Acquisition Options">
+    <section aria-label="Price and purchase">
       <div id="buyout-banner" class="sheen-card">
         <div class="buyout-top">
           <div class="buyout-copy">
-            <p class="buyout-eyebrow">Immediate Deployment &amp; IP Acquisition</p>
-            <h2 class="buyout-heading">Lock Exclusive Rights Before the Jan 1, 2027 ADMT Date</h2>
-            <p class="buyout-desc">Deploy this interactive diagnostic on your custom domain in under 10 minutes with zero backend dependencies, or acquire 100% exclusive white-label source IP.</p>
+            <p class="buyout-eyebrow">Price</p>
+            <h2 class="buyout-heading">Get this page on your own domain</h2>
+            <p class="buyout-desc">A single-file page with the calculator. What is included, the rights you get and the refund terms are being written; see Terms and Refunds in the footer. Not legal advice.</p>
           </div>
 
           <div class="pricing-tiers">
             <div class="price-box">
-              <span class="price-box-label">Turnkey Deployment</span>
+              <span class="price-box-label">Price</span>
               <span class="price-box-value" data-price-tier>$15,000</span>
-            </div>
-            <div class="price-box price-box-highlight">
-              <span class="price-box-label">Exclusive Source IP Buyout</span>
-              <span class="price-box-value" data-buyout-price>$47,000</span>
             </div>
           </div>
         </div>
 
         <div class="buyout-actions">
           <a id="btn-stripe-lock" class="btn btn-primary sheen-card" href="REPLACE_WITH_STRIPE_PAYMENT_LINK" target="_blank" rel="noopener noreferrer">
-            Corporate Card Stripe Lock
+            Buy by card (Stripe)
           </a>
-          <button type="button" id="btn-wire-modal" class="btn btn-secondary">
-            Wire Transfer (on request)
-          </button>
-          <button type="button" id="btn-export-preview" class="btn btn-ghost">
-            Download Executive Brief
-          </button>
         </div>
       </div>
     </section>
@@ -2417,153 +2162,14 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Confidential Executive Readiness Artifact · Static Zero-Backend Build</span>
-      <span>Client-Side Diagnostic &amp; ROI Workbench</span>
+      <span>Static page, no backend</span>
+      <span><a href="/terms">Terms</a> · <a href="/refund">Refunds</a> · <a href="/contact">Contact</a></span>
     </div>
   </footer>
-
-  <!-- Fedwire IP Transfer Modal -->
-  <div id="wire-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="wire-modal-title" aria-hidden="true" hidden>
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div>
-          <h2 id="wire-modal-title" class="modal-title">Wire Transfer (on request)</h2>
-        </div>
-        <button type="button" class="modal-close" data-close-wire-modal aria-label="Close Fedwire modal">&times;</button>
-      </div>
-
-      <div class="wire-summary">
-        <div class="wire-summary-item">
-          <span class="wire-summary-label">Acquiring Entity</span>
-          <span class="wire-summary-val" data-wire-company>Archetype 01</span>
-        </div>
-        <div class="wire-summary-item">
-          <span class="wire-summary-label">Settlement Amount</span>
-          <span class="wire-summary-val" data-wire-amount>$47,000</span>
-        </div>
-      </div>
-
-      <div class="wire-details-list">
-        <!-- studio 2026-12-13: named beneficiary, bank and Monday deadline removed (no source). Wire details only after a signed LOI; Iggy supplies them by hand. -->
-        <div class="wire-row">
-          <span class="wire-row-key">Wire details</span>
-          <span class="wire-row-val">Sent on request after a signed letter of intent (LOI). Reply to the email that sent you this page.</span>
-        </div>
-      </div>
-
-      <p class="wire-note">Upon Fedwire confirmation, full single-file source archive, white-label deployment rights, and executed Mutual IP Assignment transfer immediately.</p>
-
-      <button type="button" class="btn btn-secondary" data-close-wire-modal style="width: 100%;">Close Wire Instructions</button>
-    </div>
-  </div>
-
-  <!-- WARROOM_START -->
-  <button type="button" id="btn-toggle-warroom" data-warroom-only="true" hidden>
-    Founder War-Room
-  </button>
-
-  <aside id="warroom-drawer" data-warroom-only="true" aria-label="Founder War-Room" hidden>
-    <div class="warroom-header">
-      <div class="warroom-title-group">
-        <h2 class="warroom-title">Founder War-Room</h2>
-        <span id="countdown-clock">72h 00m 00s</span>
-      </div>
-    </div>
-
-    <div class="warroom-body">
-      <div class="warroom-panel">
-        <h3 class="warroom-panel-title">$47,000 Close Tracker</h3>
-        <div class="progress-stats">
-          <span id="pipeline-cleared">$0</span>
-          <span id="pipeline-count">0 / 25 Closed</span>
-        </div>
-        <div class="progress-track">
-          <div id="pipeline-progress-bar"></div>
-        </div>
-      </div>
-
-      <div class="warroom-panel">
-        <h3 class="warroom-panel-title">Active Target &amp; Instant Export</h3>
-        <label class="form-label" for="target-selector">Switch Active Profile</label>
-        <select id="target-selector" class="warroom-select"></select>
-        <div class="warroom-controls-row">
-          <button type="button" id="btn-copy-url" class="btn btn-secondary btn-sm">Copy Shareable URL</button>
-          <button type="button" id="btn-export-zip" class="btn btn-primary btn-sm">Export White-Label ZIP</button>
-        </div>
-      </div>
-
-      <div class="warroom-panel">
-        <h3 class="warroom-panel-title">25-Target CRM Pipeline</h3>
-        <div class="table-wrap">
-          <table class="pipeline-table">
-            <thead>
-              <tr>
-                <th>Company</th>
-                <th>Status</th>
-                <th>Deal Value</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="pipeline-table-body"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="warroom-panel">
-        <h3 class="warroom-panel-title">Add Custom Target (#cfg= Stateless)</h3>
-        <form id="form-add-target" class="form-grid">
-          <div>
-            <label class="form-label" for="input-company">Company</label>
-            <input id="input-company" class="warroom-input" type="text" name="company" placeholder="Acme AI Corp" required>
-          </div>
-          <div>
-            <label class="form-label" for="input-vertical">Vertical / Mandate</label>
-            <input id="input-vertical" class="warroom-input" type="text" name="vertical" placeholder="CA ADMT &amp; EU AI Act" required>
-          </div>
-          <div>
-            <label class="form-label" for="input-accent">Brand Hex</label>
-            <input id="input-accent" class="warroom-input" type="text" name="accent" value="#635BFF" placeholder="#635BFF" required>
-          </div>
-          <div>
-            <label class="form-label" for="input-price-tier">Deployment Tier ($)</label>
-            <input id="input-price-tier" class="warroom-input" type="number" name="priceTier" value="15000" min="1000" step="500" required>
-          </div>
-          <div>
-            <label class="form-label" for="input-buyout-price">IP Buyout ($)</label>
-            <input id="input-buyout-price" class="warroom-input" type="number" name="buyoutPrice" value="47000" min="1000" step="500" required>
-          </div>
-          <div>
-            <label class="form-label" for="input-headline">Custom Headline</label>
-            <input id="input-headline" class="warroom-input" type="text" name="headline" placeholder="Executive Readiness Bench" required>
-          </div>
-          <div class="form-field-full">
-            <label class="form-label" for="input-subhead">Executive Subhead</label>
-            <input id="input-subhead" class="warroom-input" type="text" name="subhead" placeholder="Pre-built buyer readiness and compliance calculator." required>
-          </div>
-          <div class="form-field-full">
-            <button type="submit" class="btn btn-primary btn-sm" style="width: 100%;">Add to Pipeline &amp; Load</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="warroom-panel">
-        <h3 class="warroom-panel-title">Sunday 4 PM Executive Outreach Email</h3>
-        <textarea id="output-email" class="warroom-textarea" readonly rows="6"></textarea>
-        <button type="button" id="btn-copy-email" class="btn btn-secondary btn-sm">Copy Executive Email</button>
-      </div>
-
-      <div class="warroom-panel">
-        <h3 class="warroom-panel-title">1-Page Mutual IP Assignment Agreement</h3>
-        <textarea id="output-ip-agreement" class="warroom-textarea" readonly rows="10"></textarea>
-      </div>
-    </div>
-  </aside>
-  <!-- WARROOM_END -->
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="./engine.js"></script>
 </body>
 </html>

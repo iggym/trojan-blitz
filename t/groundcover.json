@@ -1,39 +1,27 @@
 {
   "deadlineIso": "2027-01-01T06:00:00Z",
-  "revenueGoal": 47000,
   "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
   "targets": [
     {
       "slug": "groundcover",
       "company": "groundcover",
-      "vertical": "High-CAC Observability / Datadog Displacement TCO",
-      "accent": "#085E48",
+      "vertical": "Readiness calculator template",
+      "accent": "#635BFF",
       "priceTier": 15000,
-      "buyoutPrice": 45000,
       "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
-      "headline": "eBPF Observability & Datadog-Displacement TCO Workbench",
-      "subhead": "Interactive BYOC telemetry-ingestion and custom-metric bill-shock simulator built to convert paid search traffic into groundcover enterprise PoCs.",
+      "headline": "Readiness Calculator Template",
+      "subhead": "A page built as a template for groundcover: a calculator with round placeholder numbers. Change them to yours. Not legal advice.",
       "defaults": {
-        "seats": 195,
-        "monthlySpend": 135000,
-        "manualHours": 140,
-        "riskExposure": 78
+        "seats": 200,
+        "monthlySpend": 50000,
+        "manualHours": 100,
+        "riskExposure": 50
       },
       "findings": [
         {
-          "severity": "High",
-          "title": "Enterprise VP Eng buyers need live Datadog-displacement math before demo",
-          "impact": "While /pricing includes a tier calculator, enterprise BYOC and high-cardinality workloads route to Book a Demo / Contact Sales."
-        },
-        {
-          "severity": "Medium",
-          "title": "/security and /trust return 404 on groundcover.com",
-          "impact": "Security architects evaluating eBPF kernel sensors and MCP agent integrations lack a self-serve architecture & trust summary."
-        },
-        {
-          "severity": "Quick Win",
-          "title": "White-Label Cardinality & BYOC Savings Executive Brief",
-          "impact": "Lets visiting CTOs model exact legacy-APM bill-shock savings and export a CFO-ready brief in 60 seconds."
+          "severity": "Note",
+          "title": "This page is a template",
+          "impact": "The starting numbers are round placeholders, not anyone's data. Change them to yours. Not legal advice."
         }
       ]
     }

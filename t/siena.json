@@ -1,39 +1,27 @@
 {
   "deadlineIso": "2027-01-01T06:00:00Z",
-  "revenueGoal": 47000,
   "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
   "targets": [
     {
       "slug": "siena",
       "company": "Siena AI",
-      "vertical": "CA AB 1609 & CO Consumer Chatbot Safety (Jan 1, 2027)",
-      "accent": "#2563B8",
+      "vertical": "Readiness calculator template",
+      "accent": "#635BFF",
       "priceTier": 12000,
-      "buyoutPrice": 35000,
       "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
-      "headline": "DTC Commerce Chatbot Disclosure & Revenue-Recovery Bench",
-      "subhead": "Interactive Jan 1, 2027 CA AB 1609 / CO consumer-chatbot compliance scorer and support-to-sales ROI calculator built for Siena AI's brand buyers.",
+      "headline": "Readiness Calculator Template",
+      "subhead": "A page built as a template for Siena AI: a calculator with round placeholder numbers. Change them to yours. Not legal advice.",
       "defaults": {
-        "seats": 110,
-        "monthlySpend": 46000,
-        "manualHours": 135,
-        "riskExposure": 86
+        "seats": 200,
+        "monthlySpend": 50000,
+        "manualHours": 100,
+        "riskExposure": 50
       },
       "findings": [
         {
-          "severity": "High",
-          "title": "Consumer-facing DTC shopping & support bots hit Jan 1 CA AB 1609 cliff",
-          "impact": "High-volume consumer brands (Spanx, FIGS, Brooklinen) face direct statutory exposure if AI shopping/support agents omit required disclosures."
-        },
-        {
-          "severity": "Medium",
-          "title": "/pricing hides dollar tiers; /security and /trust return 404 on siena.cx",
-          "impact": "Ecommerce VP CX buyers cannot self-model per-conversation economics or verify compliance posture without booking a call."
-        },
-        {
-          "severity": "Quick Win",
-          "title": "Self-Serve DTC Chatbot Compliance & Deflection Calculator",
-          "impact": "Deploys on siena.cx in minutes to convert consumer-brand leaders with live ROI and AB 1609 readiness math."
+          "severity": "Note",
+          "title": "This page is a template",
+          "impact": "The starting numbers are round placeholders, not anyone's data. Change them to yours. Not legal advice."
         }
       ]
     }
