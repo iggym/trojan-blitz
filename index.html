@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Executive Readiness &amp; ROI Diagnostic</title>
   <meta name="description" content="Zero-backend executive compliance, operational waste, and 90-day recoverable value diagnostic workbench.">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A2540'/%3E%3Cpath d='M9 10h14v3h-5.5v11h-3V13H9z' fill='%23FFFFFF'/%3E%3C/svg%3E">
   <style>
     :root {
       --brand-accent: #635BFF;
@@ -537,6 +537,12 @@
       height: 5px;
       border-radius: 999px;
       background: rgba(10, 37, 64, 0.10);
+    }
+
+    input[type="range"][data-metric]::-moz-range-progress {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--brand-accent);
     }
 
     input[type="range"][data-metric]::-moz-range-thumb {
@@ -1283,6 +1289,7 @@
       background: linear-gradient(90deg, #10B981 0%, #0F766E 100%);
     }
 
+    /* SELLER_CSS_START */
     /* Executive Acquisition Sheet — clean architectural ledger, ZERO over-nested boxes */
     #buyout-banner {
       background: var(--glass-bg-strong);
@@ -1390,6 +1397,7 @@
       padding-top: 22px;
       border-top: 1px solid var(--border-hairline);
     }
+    /* SELLER_CSS_END */
 
     /* Tactile Buttons */
     .btn {
@@ -1495,17 +1503,19 @@
       justify-content: center;
       padding: 16px;
       background: rgba(10, 37, 64, 0.45);
+      -webkit-backdrop-filter: blur(6px);
       backdrop-filter: blur(6px);
     }
 
     .modal-dialog {
       background: rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
       backdrop-filter: blur(24px) saturate(160%);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-xl);
       box-shadow: 0 24px 60px rgba(10, 37, 64, 0.22);
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 28px;
@@ -1617,10 +1627,63 @@
     }
 
     .wire-note {
-      margin: 0 0 20px;
+      margin: 0 0 18px;
       font-size: 13px;
       line-height: 1.5;
       color: var(--ink-muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-actions-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .modal-actions-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      #bg-stage,
+      #toast,
+      .modal-close,
+      .modal-actions {
+        display: none !important;
+      }
+
+      body.order-form-open .topbar,
+      body.order-form-open .hero,
+      body.order-form-open main,
+      body.order-form-open .site-footer,
+      body:has(.modal-overlay:not([hidden])) .topbar,
+      body:has(.modal-overlay:not([hidden])) .hero,
+      body:has(.modal-overlay:not([hidden])) main,
+      body:has(.modal-overlay:not([hidden])) .site-footer {
+        display: none !important;
+      }
+
+      .modal-overlay:not([hidden]) {
+        position: static;
+        background: #FFFFFF;
+        padding: 0;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
+      .modal-dialog {
+        max-width: 100%;
+        max-height: none;
+        box-shadow: none;
+        border: 1px solid #D1D5DB;
+      }
     }
 
     /* Toast */
@@ -1724,7 +1787,7 @@
     .warroom-body {
       flex: 1;
       overflow-y: auto;
-      padding: 22px;
+      padding: 22px 22px 84px;
       display: flex;
       flex-direction: column;
       gap: 22px;
@@ -1847,6 +1910,11 @@
       background: var(--surface-subtle);
     }
 
+    .pipeline-table tr.is-active {
+      background-color: rgba(99, 91, 255, 0.06);
+      background-color: color-mix(in srgb, var(--brand-accent) 7%, white);
+    }
+
     .pipeline-table tr:last-child td {
       border-bottom: none;
     }
@@ -1867,6 +1935,13 @@
       font-weight: 600;
       color: var(--ink-muted);
       margin-bottom: 4px;
+    }
+
+    @media print {
+      #btn-toggle-warroom,
+      #warroom-drawer {
+        display: none !important;
+      }
     }
     /* WARROOM_CSS_END */
 
@@ -1900,10 +1975,15 @@
       }
 
       .inputs-card,
-      .viz-card,
+      .viz-card {
+        padding: 20px 18px;
+      }
+
+      /* SELLER_CSS_START */
       #buyout-banner {
         padding: 20px 18px;
       }
+      /* SELLER_CSS_END */
 
       .kpi-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2358,12 +2438,13 @@
       </div>
     </section>
 
-    <section aria-label="Executive Acquisition Options">
-      <div id="buyout-banner" class="sheen-card">
+    <!-- SELLER_CTA_START -->
+    <section aria-label="Executive Acquisition Options" data-seller-only="true">
+      <div id="buyout-banner" class="sheen-card executive-sheet">
         <div class="buyout-top">
           <div class="buyout-copy">
             <p class="buyout-eyebrow">Immediate Deployment &amp; IP Acquisition</p>
-            <h2 class="buyout-heading">Lock Exclusive Rights Before Monday Close</h2>
+            <h2 class="buyout-heading">Lock Exclusive Rights for Same-Day Deployment</h2>
             <p class="buyout-desc">Deploy this interactive diagnostic on your custom domain in under 10 minutes with zero backend dependencies, or acquire 100% exclusive white-label source IP.</p>
           </div>
 
@@ -2381,10 +2462,10 @@
 
         <div class="buyout-actions">
           <a id="btn-stripe-lock" class="btn btn-primary sheen-card" href="REPLACE_WITH_STRIPE_PAYMENT_LINK" target="_blank" rel="noopener noreferrer">
-            Corporate Card Stripe Lock
+            Lock Turnkey Deployment ($15,000) — Card
           </a>
           <button type="button" id="btn-wire-modal" class="btn btn-secondary">
-            Monday Fedwire IP Transfer
+            Exclusive IP Buyout ($47,000) — Wire / Invoice
           </button>
           <button type="button" id="btn-export-preview" class="btn btn-ghost">
             Download Executive Brief
@@ -2392,6 +2473,7 @@
         </div>
       </div>
     </section>
+    <!-- SELLER_CTA_END -->
   </main>
 
   <footer class="site-footer">
@@ -2401,12 +2483,13 @@
     </div>
   </footer>
 
-  <!-- Fedwire IP Transfer Modal -->
-  <div id="wire-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="wire-modal-title" aria-hidden="true" hidden>
+  <!-- SELLER_CTA_START -->
+  <!-- Executive Fedwire & Invoice Settlement Modal -->
+  <div id="wire-modal" class="modal-overlay" data-seller-only="true" role="dialog" aria-modal="true" aria-labelledby="wire-modal-title" aria-hidden="true" hidden>
     <div class="modal-dialog">
       <div class="modal-header">
         <div>
-          <h2 id="wire-modal-title" class="modal-title">Monday Fedwire IP Transfer</h2>
+          <h2 id="wire-modal-title" class="modal-title">Same-Day Fedwire &amp; Executive Invoice</h2>
         </div>
         <button type="button" class="modal-close" data-close-wire-modal aria-label="Close Fedwire modal">&times;</button>
       </div>
@@ -2425,35 +2508,42 @@
       <div class="wire-details-list">
         <div class="wire-row">
           <span class="wire-row-key">Beneficiary</span>
-          <span class="wire-row-val">TrojanBlitz IP Holdings LLC</span>
+          <span class="wire-row-val" data-wire-beneficiary>TrojanBlitz Studio — IP Settlement Desk</span>
         </div>
         <div class="wire-row">
           <span class="wire-row-key">Settlement Bank</span>
-          <span class="wire-row-val">Mercury / Column N.A. (San Francisco, CA)</span>
+          <span class="wire-row-val" data-wire-bank>Mercury / Column N.A. (San Francisco, CA)</span>
         </div>
         <div class="wire-row">
-          <span class="wire-row-key">Fedwire ABA Routing</span>
-          <span class="wire-row-val">REPLACE_WITH_FEDWIRE_ROUTING</span>
+          <span class="wire-row-key">Fedwire / ACH Coordinates</span>
+          <span class="wire-row-val" data-wire-routing>Verified Fedwire / ACH coordinates issued immediately upon invoice confirmation</span>
         </div>
         <div class="wire-row">
-          <span class="wire-row-key">Account Number</span>
-          <span class="wire-row-val">REPLACE_WITH_ACCOUNT_NUMBER</span>
+          <span class="wire-row-key">Account Confirmation</span>
+          <span class="wire-row-val" data-wire-account>Issued securely via same-day executive invoice</span>
         </div>
         <div class="wire-row">
           <span class="wire-row-key">Reference Memo</span>
-          <span class="wire-row-val">IP-ASSIGNMENT-20261214</span>
+          <span class="wire-row-val" data-wire-memo>IP-TARGET-TODAY</span>
         </div>
         <div class="wire-row">
           <span class="wire-row-key">Settlement Window</span>
-          <span class="wire-row-val">Monday, Dec 14, 2026 · 5:30 PM CST</span>
+          <span class="wire-row-val" data-wire-window>Same-Day Settlement Window</span>
         </div>
       </div>
 
-      <p class="wire-note">Upon Fedwire confirmation, full single-file source archive, white-label deployment rights, and executed Mutual IP Assignment transfer immediately.</p>
+      <p class="wire-note">Upon Fedwire or invoice confirmation, the full single-file source archive, white-label deployment rights, and executed Mutual IP Assignment transfer immediately.</p>
 
-      <button type="button" class="btn btn-secondary" data-close-wire-modal style="width: 100%;">Close Wire Instructions</button>
+      <div class="modal-actions">
+        <div class="modal-actions-row">
+          <button type="button" id="btn-copy-wire-request" class="btn btn-primary btn-sm">Copy Wire &amp; Invoice Request</button>
+          <button type="button" id="btn-print-order-form" class="btn btn-secondary btn-sm">Print 1-Page Executive Order Form</button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-wire-modal style="width: 100%;">Close Wire Instructions</button>
+      </div>
     </div>
   </div>
+  <!-- SELLER_CTA_END -->
 
   <!-- WARROOM_START -->
   <button type="button" id="btn-toggle-warroom" data-warroom-only="true" hidden>
@@ -2464,13 +2554,13 @@
     <div class="warroom-header">
       <div class="warroom-title-group">
         <h2 class="warroom-title">Founder War-Room</h2>
-        <span id="countdown-clock">72h 00m 00s</span>
+        <span id="countdown-clock">02h 00m 00s</span>
       </div>
     </div>
 
     <div class="warroom-body">
       <div class="warroom-panel">
-        <h3 class="warroom-panel-title">$47,000 Monday Close Tracker</h3>
+        <h3 class="warroom-panel-title">$47,000 Revenue Blitz Tracker</h3>
         <div class="progress-stats">
           <span id="pipeline-cleared">$0</span>
           <span id="pipeline-count">0 / 25 Closed</span>
@@ -2487,6 +2577,7 @@
         <div class="warroom-controls-row">
           <button type="button" id="btn-copy-url" class="btn btn-secondary btn-sm">Copy Shareable URL</button>
           <button type="button" id="btn-export-zip" class="btn btn-primary btn-sm">Export White-Label ZIP</button>
+          <button type="button" id="btn-export-csv" class="btn btn-secondary btn-sm">Export 25-Target Blitz Sheet (CSV)</button>
         </div>
       </div>
 
@@ -2545,14 +2636,20 @@
       </div>
 
       <div class="warroom-panel">
-        <h3 class="warroom-panel-title">Sunday 4 PM Executive Outreach Email</h3>
+        <h3 class="warroom-panel-title">Executive Outreach Email</h3>
         <textarea id="output-email" class="warroom-textarea" readonly rows="6"></textarea>
-        <button type="button" id="btn-copy-email" class="btn btn-secondary btn-sm">Copy Executive Email</button>
+        <div class="warroom-controls-row">
+          <button type="button" id="btn-copy-email" class="btn btn-secondary btn-sm">Copy Executive Email</button>
+          <a id="btn-mailto-email" class="btn btn-primary btn-sm" href="#">Open in Mail</a>
+        </div>
       </div>
 
       <div class="warroom-panel">
         <h3 class="warroom-panel-title">1-Page Mutual IP Assignment Agreement</h3>
         <textarea id="output-ip-agreement" class="warroom-textarea" readonly rows="10"></textarea>
+        <div class="warroom-controls-row">
+          <button type="button" id="btn-copy-ip" class="btn btn-secondary btn-sm">Copy IP Agreement</button>
+        </div>
       </div>
     </div>
   </aside>

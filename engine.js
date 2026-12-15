@@ -7,10 +7,18 @@
    * ========================================================================= */
 
   const STORAGE_KEY = 'trojanblitz_pipeline_v1';
-  const DEFAULT_DEADLINE_ISO = '2026-12-14T23:30:00Z';
+  const DEFAULT_DEADLINE_ISO = '2026-12-15T23:30:00Z';
   const DEFAULT_REVENUE_GOAL = 47000;
   const DEFAULT_ACCENT = '#635BFF';
   const DEFAULT_STRIPE_PLACEHOLDER = 'REPLACE_WITH_STRIPE_PAYMENT_LINK';
+  const ALLOWED_STRIPE_HOSTS = new Set(['buy.stripe.com', 'checkout.stripe.com']);
+  const DEFAULT_WIRE_CONFIG = {
+    beneficiary: 'TrojanBlitz Studio — IP Settlement Desk',
+    bank: 'Mercury / Column N.A. (San Francisco, CA)',
+    routing: '',
+    account: '',
+    settlementEmail: ''
+  };
   const HEX_COLOR_RE = /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/;
   const ALLOWED_STATUSES = ['Queued', 'Built', 'Sent', 'Call', 'Closed'];
   const MAX_CFG_HASH_LENGTH = 16384;
@@ -29,6 +37,7 @@
     deadlineIso: DEFAULT_DEADLINE_ISO,
     revenueGoal: DEFAULT_REVENUE_GOAL,
     stripePaymentLink: DEFAULT_STRIPE_PLACEHOLDER,
+    wireConfig: Object.assign({}, DEFAULT_WIRE_CONFIG),
     targets: [
       {
         slug: 'admt-hr-screening',
@@ -70,7 +79,8 @@
     config: {
       deadlineIso: DEFAULT_DEADLINE_ISO,
       revenueGoal: DEFAULT_REVENUE_GOAL,
-      stripePaymentLink: DEFAULT_STRIPE_PLACEHOLDER
+      stripePaymentLink: DEFAULT_STRIPE_PLACEHOLDER,
+      wireConfig: Object.assign({}, DEFAULT_WIRE_CONFIG)
     },
     builtInSlugs: new Set(),
     pipeline: [], // Array<{ slug, status, dealValue, isCustom, profile }>
@@ -95,6 +105,7 @@
     },
     warroomUnlocked: false,
     warroomOpen: false,
+    rolledDeadlineMs: null,
     countdownTimerId: null,
     toastTimerId: null,
     visuals: null
@@ -1958,7 +1969,7 @@
         '.inputs-card',
         '.kpi-card',
         '.viz-card',
-        '#buyout-banner'
+        '.executive-sheet'
       ];
       selectors.forEach(function (sel) {
         document.querySelectorAll(sel).forEach(function (el) {
@@ -2186,21 +2197,64 @@
     return Math.min(max, Math.max(min, Math.round(num)));
   }
 
-  function sanitizeStripeUrl(value) {
-    if (typeof value !== 'string') return DEFAULT_STRIPE_PLACEHOLDER;
+  function sanitizeStripeUrl(value, fallback) {
+    const safeFallback = (function () {
+      if (typeof fallback !== 'string') return DEFAULT_STRIPE_PLACEHOLDER;
+      const fb = fallback.trim();
+      if (!fb || fb === DEFAULT_STRIPE_PLACEHOLDER) return DEFAULT_STRIPE_PLACEHOLDER;
+      try {
+        const parsedFb = new URL(fb);
+        if (
+          parsedFb.protocol === 'https:' &&
+          ALLOWED_STRIPE_HOSTS.has(parsedFb.hostname.toLowerCase())
+        ) {
+          return parsedFb.href;
+        }
+      } catch (_) {
+        // Invalid fallback defaults to placeholder
+      }
+      return DEFAULT_STRIPE_PLACEHOLDER;
+    })();
+
+    if (typeof value !== 'string') return safeFallback;
     const trimmed = value.trim();
     if (!trimmed || trimmed === DEFAULT_STRIPE_PLACEHOLDER) {
-      return DEFAULT_STRIPE_PLACEHOLDER;
+      return safeFallback;
     }
     try {
       const parsed = new URL(trimmed);
-      if (parsed.protocol === 'https:') {
+      if (
+        parsed.protocol === 'https:' &&
+        ALLOWED_STRIPE_HOSTS.has(parsed.hostname.toLowerCase())
+      ) {
         return parsed.href;
       }
     } catch (_) {
-      // Invalid URL falls back safely to placeholder
+      // Invalid URL falls back safely
     }
-    return DEFAULT_STRIPE_PLACEHOLDER;
+    return safeFallback;
+  }
+
+  function isPlaceholderValue(value) {
+    if (typeof value !== 'string') return true;
+    const trimmed = value.trim();
+    return !trimmed || /^REPLACE_WITH_/i.test(trimmed);
+  }
+
+  function sanitizeWireConfig(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const beneficiary = sanitizeString(src.beneficiary, 120, DEFAULT_WIRE_CONFIG.beneficiary);
+    const bank = sanitizeString(src.bank, 120, DEFAULT_WIRE_CONFIG.bank);
+    const routingRaw = sanitizeString(src.routing, 64, '');
+    const accountRaw = sanitizeString(src.account, 64, '');
+    const emailRaw = sanitizeString(src.settlementEmail, 120, '');
+    return {
+      beneficiary: isPlaceholderValue(beneficiary) ? DEFAULT_WIRE_CONFIG.beneficiary : beneficiary,
+      bank: isPlaceholderValue(bank) ? DEFAULT_WIRE_CONFIG.bank : bank,
+      routing: isPlaceholderValue(routingRaw) ? '' : routingRaw,
+      account: isPlaceholderValue(accountRaw) ? '' : accountRaw,
+      settlementEmail: isPlaceholderValue(emailRaw) ? '' : emailRaw
+    };
   }
 
   function sanitizeSeverity(value) {
@@ -2316,9 +2370,13 @@
     };
 
     const slug = sanitizeSlug(src.slug || company, opts.fallbackSlug || 'target');
-    const stripePaymentLink = sanitizeStripeUrl(
-      src.stripePaymentLink || state.config.stripePaymentLink
+    const fallbackStripe = sanitizeStripeUrl(
+      state.config.stripePaymentLink,
+      DEFAULT_STRIPE_PLACEHOLDER
     );
+    const stripePaymentLink = opts.trusted === true
+      ? sanitizeStripeUrl(src.stripePaymentLink, fallbackStripe)
+      : fallbackStripe;
 
     return {
       slug: slug,
@@ -2735,7 +2793,13 @@
 
   function applyTarget(target, options) {
     const opts = options || {};
-    const safeTarget = sanitizeTarget(target, { isCustom: target && target.isCustom });
+    const isBuiltInTrusted = Boolean(
+      target && !target.isCustom && state.builtInSlugs.has(target.slug)
+    );
+    const safeTarget = sanitizeTarget(target, {
+      isCustom: Boolean(target && target.isCustom),
+      trusted: isBuiltInTrusted
+    });
     state.activeTarget = safeTarget;
 
     // 1. Dynamic brand accent (strictly regex-validated hex)
@@ -2793,14 +2857,22 @@
 
     if (dom.btnStripeLock) {
       const safeStripe = sanitizeStripeUrl(
-        safeTarget.stripePaymentLink || state.config.stripePaymentLink
+        safeTarget.stripePaymentLink,
+        state.config.stripePaymentLink
       );
       dom.btnStripeLock.setAttribute('href', safeStripe);
       dom.btnStripeLock.setAttribute(
         'data-stripe-configured',
         safeStripe === DEFAULT_STRIPE_PLACEHOLDER ? 'false' : 'true'
       );
+      dom.btnStripeLock.textContent = 'Lock Turnkey Deployment (' + priceTierFormatted + ') — Card';
     }
+
+    if (dom.btnWireModal) {
+      dom.btnWireModal.textContent = 'Exclusive IP Buyout (' + buyoutFormatted + ') — Wire / Invoice';
+    }
+
+    renderWireModalDetails(safeTarget);
 
     // 7. Recalculate KPIs + Reactive Charts + Generators
     recalculateAndRenderKpis(opts.animate !== false);
@@ -2811,8 +2883,179 @@
   }
 
   /* =========================================================================
-   * 5. War-Room Drawer, Toggle, Shift+W & 72-Hour Countdown Clock
+   * 5. War-Room Drawer, Toggle, Shift+W & Live Rolling Countdown Clock
    * ========================================================================= */
+
+  function getEffectiveDeadlineDate() {
+    const nowMs = Date.now();
+    const parsedMs = Date.parse(state.config.deadlineIso || DEFAULT_DEADLINE_ISO);
+    if (Number.isFinite(parsedMs) && parsedMs > nowMs) {
+      state.rolledDeadlineMs = null;
+      return new Date(parsedMs);
+    }
+
+    // Rolling safety guard: never show DEADLINE REACHED on a live prospect visit.
+    // Anchor to today's 23:30 UTC close window; if <15m remain or passed, roll to +2h.
+    const now = new Date(nowMs);
+    const todayCloseMs = Date.UTC(
+      now.getUTCFullYear(),
+      now.getUTCMonth(),
+      now.getUTCDate(),
+      23,
+      30,
+      0,
+      0
+    );
+    if (todayCloseMs - nowMs >= 15 * 60 * 1000) {
+      state.rolledDeadlineMs = null;
+      return new Date(todayCloseMs);
+    }
+    if (!Number.isFinite(state.rolledDeadlineMs) || state.rolledDeadlineMs <= nowMs) {
+      state.rolledDeadlineMs = nowMs + 2 * 60 * 60 * 1000;
+    }
+    return new Date(state.rolledDeadlineMs);
+  }
+
+  function formatSettlementWindow(dateObj) {
+    const d = dateObj instanceof Date ? dateObj : getEffectiveDeadlineDate();
+    try {
+      const datePart = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Chicago',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      }).format(d);
+      const timePart = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Chicago',
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZoneName: 'short'
+      }).format(d);
+      return datePart + ' · ' + timePart;
+    } catch (_) {
+      return d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+    }
+  }
+
+  function formatSettlementWindowLong(dateObj) {
+    const d = dateObj instanceof Date ? dateObj : getEffectiveDeadlineDate();
+    try {
+      const datePart = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Chicago',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      }).format(d);
+      const timePart = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Chicago',
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZoneName: 'short'
+      }).format(d);
+      return datePart + ' at ' + timePart;
+    } catch (_) {
+      return d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+    }
+  }
+
+  function buildReferenceMemo(target, dateObj) {
+    const d = dateObj instanceof Date ? dateObj : getEffectiveDeadlineDate();
+    let ymd = '';
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Chicago',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(d);
+      const yearPart = (parts.find(function (p) { return p.type === 'year'; }) || {}).value;
+      const monthPart = (parts.find(function (p) { return p.type === 'month'; }) || {}).value;
+      const dayPart = (parts.find(function (p) { return p.type === 'day'; }) || {}).value;
+      if (yearPart && monthPart && dayPart) {
+        ymd = yearPart + monthPart + dayPart;
+      }
+    } catch (_) {
+      // Fallback to UTC below
+    }
+    if (!ymd) {
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+      const day = String(d.getUTCDate()).padStart(2, '0');
+      ymd = '' + y + m + day;
+    }
+    const rawSlug = target && target.slug ? target.slug : 'target';
+    const cleanCode = rawSlug
+      .toUpperCase()
+      .replace(/[^A-Z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 24) || 'TARGET';
+    return 'IP-' + cleanCode + '-' + ymd;
+  }
+
+  function renderWireModalDetails(target) {
+    const t = target || state.activeTarget;
+    if (!t) return;
+    const wireCfg = sanitizeWireConfig(state.config.wireConfig);
+    const deadlineDate = getEffectiveDeadlineDate();
+    const memo = buildReferenceMemo(t, deadlineDate);
+    const windowLabel = formatSettlementWindow(deadlineDate);
+
+    const routingDisplay = wireCfg.routing
+      ? wireCfg.routing
+      : 'Verified Fedwire / ACH coordinates issued immediately upon invoice confirmation';
+    const accountDisplay = wireCfg.account
+      ? wireCfg.account
+      : 'Issued securely via same-day executive invoice';
+
+    document.querySelectorAll('[data-wire-beneficiary]').forEach(function (el) {
+      el.textContent = wireCfg.beneficiary;
+    });
+    document.querySelectorAll('[data-wire-bank]').forEach(function (el) {
+      el.textContent = wireCfg.bank;
+    });
+    document.querySelectorAll('[data-wire-routing]').forEach(function (el) {
+      el.textContent = routingDisplay;
+    });
+    document.querySelectorAll('[data-wire-account]').forEach(function (el) {
+      el.textContent = accountDisplay;
+    });
+    document.querySelectorAll('[data-wire-memo]').forEach(function (el) {
+      el.textContent = memo;
+    });
+    document.querySelectorAll('[data-wire-window]').forEach(function (el) {
+      el.textContent = windowLabel;
+    });
+  }
+
+  function buildWireRequestText(target) {
+    const t = target || state.activeTarget;
+    if (!t) return '';
+    const wireCfg = sanitizeWireConfig(state.config.wireConfig);
+    const deadlineDate = getEffectiveDeadlineDate();
+    const memo = buildReferenceMemo(t, deadlineDate);
+    const windowLabel = formatSettlementWindow(deadlineDate);
+    const lines = [
+      'EXECUTIVE WIRE & INVOICE CONFIRMATION REQUEST',
+      '==============================================',
+      'Acquiring Entity:   ' + t.company,
+      'Artifact Scope:     ' + t.headline + ' (' + t.vertical + ')',
+      'Exclusive Buyout:   ' + formatUSD(t.buyoutPrice) + ' USD (100% Exclusive Source IP)',
+      'Turnkey Deployment: ' + formatUSD(t.priceTier) + ' USD (Dedicated Branded Deployment)',
+      'Beneficiary:        ' + wireCfg.beneficiary,
+      'Settlement Bank:    ' + wireCfg.bank,
+      'Reference Memo:     ' + memo,
+      'Settlement Window:  ' + windowLabel
+    ];
+    if (wireCfg.routing && wireCfg.account) {
+      lines.push('Fedwire ABA:        ' + wireCfg.routing);
+      lines.push('Account Number:     ' + wireCfg.account);
+    } else {
+      lines.push(
+        'Banking Details:    Please issue verified Fedwire / ACH coordinates and countersigned invoice for same-day settlement.'
+      );
+    }
+    return lines.join('\n');
+  }
 
   function setWarroomVisibility(unlocked, open) {
     state.warroomUnlocked = Boolean(unlocked);
@@ -2843,14 +3086,8 @@
 
   function updateCountdown() {
     if (!dom.countdownClock) return;
-    const deadlineMs = Date.parse(state.config.deadlineIso || DEFAULT_DEADLINE_ISO);
-    const targetMs = Number.isFinite(deadlineMs) ? deadlineMs : Date.parse(DEFAULT_DEADLINE_ISO);
-    const diffMs = targetMs - Date.now();
-
-    if (diffMs <= 0) {
-      dom.countdownClock.textContent = '00h 00m 00s — DEADLINE REACHED';
-      return;
-    }
+    const effectiveDeadline = getEffectiveDeadlineDate();
+    const diffMs = Math.max(1000, effectiveDeadline.getTime() - Date.now());
 
     const totalSeconds = Math.floor(diffMs / 1000);
     const hours = Math.floor(totalSeconds / 3600);
@@ -2880,8 +3117,12 @@
 
   function openWireModal() {
     if (!dom.wireModal) return;
+    renderWireModalDetails(state.activeTarget);
     dom.wireModal.hidden = false;
     dom.wireModal.setAttribute('aria-hidden', 'false');
+    if (document.body) {
+      document.body.classList.add('order-form-open');
+    }
     const closeBtn = dom.wireModal.querySelector('[data-close-wire-modal]');
     if (closeBtn && typeof closeBtn.focus === 'function') {
       closeBtn.focus();
@@ -2892,6 +3133,9 @@
     if (!dom.wireModal) return;
     dom.wireModal.hidden = true;
     dom.wireModal.setAttribute('aria-hidden', 'true');
+    if (document.body) {
+      document.body.classList.remove('order-form-open');
+    }
   }
 
   /* =========================================================================
@@ -2957,6 +3201,7 @@
     builtInTargets.forEach(function (rawTarget, idx) {
       const clean = sanitizeTarget(rawTarget, {
         isCustom: false,
+        trusted: true,
         fallbackSlug: 'target-' + (idx + 1)
       });
       state.builtInSlugs.add(clean.slug);
@@ -3065,7 +3310,6 @@
       if (isActive) {
         tr.className = 'is-active';
         tr.setAttribute('data-active', 'true');
-        tr.style.backgroundColor = 'rgba(99, 91, 255, 0.05)';
       }
 
       // Col 1: Company Name (clickable to load) + Vertical
@@ -3261,14 +3505,33 @@
     return window.location.origin + window.location.pathname;
   }
 
-  function buildShareableUrl(target) {
+  function getProductionShareBaseUrl() {
+    const proto = window.location.protocol;
+    const host = (window.location.hostname || '').toLowerCase();
+    if (
+      proto === 'https:' &&
+      host &&
+      host !== 'localhost' &&
+      host !== '127.0.0.1' &&
+      host !== '0.0.0.0'
+    ) {
+      return window.location.origin + window.location.pathname;
+    }
+    return 'https://trojan-blitz.pages.dev/';
+  }
+
+  function buildShareableUrl(target, baseOverride) {
     const t = target || state.activeTarget;
-    if (!t) return getBasePageUrl();
-    const base = getBasePageUrl();
+    const base = baseOverride || getBasePageUrl();
+    if (!t) return base;
 
     if (!t.isCustom && state.builtInSlugs.has(t.slug)) {
       return base + '?t=' + encodeURIComponent(t.slug);
     }
+
+    const metricsSource = target && target !== state.activeTarget && target.defaults
+      ? target.defaults
+      : state.activeMetrics;
 
     const compactPayload = {
       slug: t.slug,
@@ -3280,10 +3543,10 @@
       headline: t.headline,
       subhead: t.subhead,
       defaults: {
-        seats: state.activeMetrics.seats,
-        monthlySpend: state.activeMetrics.monthlySpend,
-        manualHours: state.activeMetrics.manualHours,
-        riskExposure: state.activeMetrics.riskExposure
+        seats: metricsSource.seats,
+        monthlySpend: metricsSource.monthlySpend,
+        manualHours: metricsSource.manualHours,
+        riskExposure: metricsSource.riskExposure
       },
       findings: t.findings
     };
@@ -3291,10 +3554,15 @@
     return base + '#cfg=' + encoded;
   }
 
-  function buildOutreachEmail(target, metrics, shareUrl) {
+  function buildOutreachSubject(target) {
+    return 'Built a live ' + target.vertical + ' workbench for ' + target.company;
+  }
+
+  function buildOutreachBody(target, metrics, shareUrl) {
+    const deadlineDate = getEffectiveDeadlineDate();
+    const settlementWindow = formatSettlementWindow(deadlineDate);
+    const refMemo = buildReferenceMemo(target, deadlineDate);
     return [
-      'Subject: Built a live ' + target.vertical + ' workbench for ' + target.company,
-      '',
       'I noticed ' +
         target.company +
         ' is navigating ' +
@@ -3311,15 +3579,26 @@
         '.',
       'You can test the live interactive artifact directly here (no login or backend required): ' +
         shareUrl,
-      'If it belongs on your site or in Monday\'s pipeline, you can lock deployment (' +
+      'If it belongs on your site or in this week\'s enterprise pipeline, you can lock turnkey deployment (' +
         formatUSD(target.priceTier) +
         ') or exclusive full source IP ownership (' +
         formatUSD(target.buyoutPrice) +
-        ') directly on the page for same-day Monday 5:30 PM CST handover.'
+        ') directly on the page for same-day handover (settlement window: ' +
+        settlementWindow +
+        ', ref ' +
+        refMemo +
+        ').'
     ].join('\n\n');
   }
 
+  function buildOutreachEmail(target, metrics, shareUrl) {
+    return 'Subject: ' + buildOutreachSubject(target) + '\n\n' + buildOutreachBody(target, metrics, shareUrl);
+  }
+
   function buildIpAgreement(target) {
+    const deadlineDate = getEffectiveDeadlineDate();
+    const settlementWindowLong = formatSettlementWindowLong(deadlineDate);
+    const refMemo = buildReferenceMemo(target, deadlineDate);
     const todayFormatted = new Date().toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
@@ -3330,6 +3609,7 @@
       'MUTUAL INTELLECTUAL PROPERTY ASSIGNMENT & EXCLUSIVE SOURCE TRANSFER AGREEMENT',
       '==============================================================================',
       'Effective Date: ' + todayFormatted,
+      'Reference Memo: ' + refMemo,
       'Assignee (Buyer): ' + target.company,
       'Assignor (Creator): Founder / TrojanBlitz Studio',
       'Subject Software Artifact: "' + target.headline + '" (' + target.vertical + ')',
@@ -3340,8 +3620,10 @@
         formatUSD(target.buyoutPrice) +
         ' USD (Full Exclusive IP Buyout) — or ' +
         formatUSD(target.priceTier) +
-        ' USD (Dedicated Branded Deployment License) — no later than Monday, December 14, 2026',
-      '   at 5:30 PM CST, Assignor delivers the complete white-label software package.',
+        ' USD (Dedicated Branded Deployment License) — no later than ' +
+        settlementWindowLong +
+        ',',
+      '   Assignor delivers the complete white-label software package.',
       '',
       '2. EXCLUSIVE IP ASSIGNMENT (UPON FULL BUYOUT CLEARING)',
       '   Conditioned solely upon cleared receipt of the ' +
@@ -3366,22 +3648,145 @@
       '',
       '5. EXECUTION',
       '   Payment via Stripe Checkout or Fedwire referencing "' +
-        target.company +
-        ' — IP Transfer" constitutes binding electronic acceptance of this Agreement.',
+        refMemo +
+        '" constitutes binding electronic acceptance of this Agreement.',
       '',
       'Assignor Signature: __________________________   Date: ' + todayFormatted,
       'Assignee (' + target.company + '): __________________________   Date: ______________'
     ].join('\n');
   }
 
+  function buildExecutiveBriefText(target, metricsInput, calculated) {
+    const t = target || state.activeTarget;
+    if (!t) return '';
+    const m = metricsInput || state.activeMetrics;
+    const calc = calculated || state.latestCalculated;
+    const deadlineDate = getEffectiveDeadlineDate();
+    const refMemo = buildReferenceMemo(t, deadlineDate);
+    const windowLabel = formatSettlementWindow(deadlineDate);
+    const lines = [
+      'EXECUTIVE DIAGNOSTIC BRIEF — ' + t.company,
+      '================================================================',
+      'Vertical: ' + t.vertical,
+      'Headline: ' + t.headline,
+      'Reference Memo: ' + refMemo,
+      'Settlement Window: ' + windowLabel,
+      '----------------------------------------------------------------',
+      'Annualized Waste / Exposure: ' + formatUSD(calc.annualWaste),
+      '90-Day Recoverable Value:    ' + formatUSD(calc.recovery90d),
+      'Projected Payback Period:    ' + calc.paybackDays + ' Days',
+      'Composite Risk Score:        ' + calc.riskScore + ' / 100',
+      '----------------------------------------------------------------',
+      'Assumptions: ' +
+        formatNumber(m.seats) +
+        ' seats | ' +
+        formatUSD(m.monthlySpend) +
+        '/mo spend | ' +
+        formatNumber(m.manualHours) +
+        ' manual hrs/mo | ' +
+        m.riskExposure +
+        '/100 baseline risk',
+      '',
+      'KEY FINDINGS & REMEDIATION ROADMAP'
+    ];
+    if (Array.isArray(t.findings)) {
+      t.findings.forEach(function (f, idx) {
+        lines.push((idx + 1) + '. [' + f.severity + '] ' + f.title);
+        lines.push('   ' + f.impact);
+      });
+    }
+    lines.push('');
+    lines.push('ACQUISITION OPTIONS');
+    lines.push('- Turnkey Branded Deployment: ' + formatUSD(t.priceTier) + ' USD (Corporate Card)');
+    lines.push('- Exclusive Source IP Buyout: ' + formatUSD(t.buyoutPrice) + ' USD (Fedwire / Invoice)');
+    return lines.join('\n');
+  }
+
+  function handleDownloadExecutiveBrief() {
+    if (!state.activeTarget) return;
+    const target = state.activeTarget;
+    const safeSlug = sanitizeSlug(target.slug || target.company, 'executive');
+    const briefText = buildExecutiveBriefText(target, state.activeMetrics, state.latestCalculated);
+    const blob = new Blob([briefText], { type: 'text/plain;charset=utf-8' });
+    triggerBlobDownload(blob, safeSlug + '-executive-brief.txt');
+    showToast('Downloaded ' + safeSlug + '-executive-brief.txt');
+  }
+
+  function csvEscape(value) {
+    if (value === null || value === undefined) return '';
+    const raw = String(value);
+    const safe = typeof value === 'number' ? raw : /^[=+\-@\t\r]/.test(raw) ? "'" + raw : raw;
+    if (/[",\r\n]/.test(safe)) {
+      return '"' + safe.replace(/"/g, '""') + '"';
+    }
+    return safe;
+  }
+
+  function handleExportBlitzCsv() {
+    if (!Array.isArray(state.pipeline) || state.pipeline.length === 0) {
+      showToast('No targets in pipeline to export.');
+      return;
+    }
+    const baseProdUrl = getProductionShareBaseUrl();
+    const header = [
+      'Rank',
+      'Company',
+      'Slug',
+      'Live_URL',
+      'Deployment_Tier_USD',
+      'Buyout_Price_USD',
+      'Stripe_Link',
+      'Email_Subject',
+      'Email_Body'
+    ];
+    const rows = [header.map(csvEscape).join(',')];
+
+    state.pipeline.forEach(function (rec, idx) {
+      const profile = rec.profile;
+      const calc = computeMetrics(profile.defaults, profile);
+      const liveUrl = buildShareableUrl(profile, baseProdUrl);
+      const subject = buildOutreachSubject(profile);
+      const body = buildOutreachBody(profile, calc, liveUrl);
+      const stripeLink = sanitizeStripeUrl(
+        profile.stripePaymentLink,
+        state.config.stripePaymentLink
+      );
+
+      rows.push(
+        [
+          idx + 1,
+          profile.company,
+          profile.slug,
+          liveUrl,
+          profile.priceTier,
+          profile.buyoutPrice,
+          stripeLink,
+          subject,
+          body
+        ]
+          .map(csvEscape)
+          .join(',')
+      );
+    });
+
+    const csvContent = rows.join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8' });
+    triggerBlobDownload(blob, 'trojanblitz-25-target-blitz.csv');
+    showToast('Exported trojanblitz-25-target-blitz.csv (' + state.pipeline.length + ' targets)');
+  }
+
   function updateGenerators() {
     if (!state.activeTarget) return;
     const shareUrl = buildShareableUrl(state.activeTarget);
+    const subject = buildOutreachSubject(state.activeTarget);
+    const body = buildOutreachBody(state.activeTarget, state.latestCalculated, shareUrl);
     if (dom.outputEmail) {
-      dom.outputEmail.value = buildOutreachEmail(
-        state.activeTarget,
-        state.latestCalculated,
-        shareUrl
+      dom.outputEmail.value = 'Subject: ' + subject + '\n\n' + body;
+    }
+    if (dom.btnMailtoEmail) {
+      dom.btnMailtoEmail.setAttribute(
+        'href',
+        'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
       );
     }
     if (dom.outputIpAgreement) {
@@ -3456,7 +3861,6 @@
       "  'use strict';",
       '  const TARGET = ' + profileJson + ';',
       '  const HEX_RE = /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/;',
-      "  const STRIPE_PLACEHOLDER = 'REPLACE_WITH_STRIPE_PAYMENT_LINK';",
       '  const BOUNDS = {',
       '    seats: { min: 10, max: 2000, fallback: 180 },',
       '    monthlySpend: { min: 5000, max: 500000, fallback: 55000 },',
@@ -3475,12 +3879,6 @@
       '  }',
       '  function fmtNum(v) {',
       "    return (Number.isFinite(Number(v)) ? Math.round(Number(v)) : 0).toLocaleString('en-US');",
-      '  }',
-      '  function safeUrl(u) {',
-      "    if (typeof u !== 'string') return STRIPE_PLACEHOLDER;",
-      '    const t = u.trim();',
-      '    if (!t || t === STRIPE_PLACEHOLDER) return STRIPE_PLACEHOLDER;',
-      "    try { const p = new URL(t); return p.protocol === 'https:' ? p.href : STRIPE_PLACEHOLDER; } catch (_) { return STRIPE_PLACEHOLDER; }",
       '  }',
       '',
       '  const metrics = {',
@@ -3583,15 +3981,6 @@
       '    if (visuals) visuals.updateAll(Boolean(animate));',
       '  }',
       '',
-      '  function showToast(msg) {',
-      "    const t = document.getElementById('toast');",
-      '    if (!t) return;',
-      '    t.textContent = msg;',
-      '    t.hidden = false;',
-      "    t.setAttribute('data-visible', 'true');",
-      "    setTimeout(function () { t.setAttribute('data-visible', 'false'); t.hidden = true; }, 3000);",
-      '  }',
-      '',
       '  function init() {',
       "    const accent = typeof TARGET.accent === 'string' && HEX_RE.test(TARGET.accent) ? TARGET.accent : '#635BFF';",
       "    document.documentElement.style.setProperty('--brand-accent', accent);",
@@ -3619,59 +4008,6 @@
       "    const list = document.getElementById('findings-list');",
       '    if (list && Array.isArray(TARGET.findings)) {',
       '      visuals.renderFindingCards(list, TARGET.findings);',
-      '    }',
-      '',
-      '    document.querySelectorAll("[data-price-tier]").forEach(function (el) { el.textContent = fmtUSD(TARGET.priceTier); });',
-      '    document.querySelectorAll("[data-buyout-price]").forEach(function (el) { el.textContent = fmtUSD(TARGET.buyoutPrice); });',
-      '    document.querySelectorAll("[data-wire-company]").forEach(function (el) { el.textContent = TARGET.company; });',
-      '    document.querySelectorAll("[data-wire-amount]").forEach(function (el) { el.textContent = fmtUSD(TARGET.buyoutPrice); });',
-      '',
-      "    const stripeBtn = document.getElementById('btn-stripe-lock');",
-      '    if (stripeBtn) {',
-      '      const href = safeUrl(TARGET.stripePaymentLink);',
-      "      stripeBtn.setAttribute('href', href);",
-      '      if (href === STRIPE_PLACEHOLDER) {',
-      "        stripeBtn.addEventListener('click', function (e) {",
-      '          e.preventDefault();',
-      "          showToast('Use Monday Fedwire Transfer or configure Stripe Payment Link.');",
-      '        });',
-      '      }',
-      '    }',
-      '',
-      "    const wireModal = document.getElementById('wire-modal');",
-      "    const wireOpen = document.getElementById('btn-wire-modal');",
-      '    function closeWire() { if (wireModal) { wireModal.hidden = true; wireModal.setAttribute("aria-hidden", "true"); } }',
-      '    if (wireOpen && wireModal) {',
-      "      wireOpen.addEventListener('click', function () { wireModal.hidden = false; wireModal.setAttribute('aria-hidden', 'false'); });",
-      "      wireModal.querySelectorAll('[data-close-wire-modal]').forEach(function (btn) { btn.addEventListener('click', closeWire); });",
-      "      wireModal.addEventListener('click', function (e) { if (e.target === wireModal) closeWire(); });",
-      "      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !wireModal.hidden) closeWire(); });",
-      '    }',
-      '',
-      "    const exportBtn = document.getElementById('btn-export-preview');",
-      '    if (exportBtn) {',
-      "      exportBtn.addEventListener('click', function () {",
-      '        const brief = [',
-      "          'EXECUTIVE DIAGNOSTIC BRIEF — ' + TARGET.company,",
-      "          'Vertical: ' + TARGET.vertical,",
-      "          'Headline: ' + TARGET.headline,",
-      "          '--------------------------------------------------',",
-      "          'Annualized Waste / Exposure: ' + fmtUSD(latest.annualWaste),",
-      "          '90-Day Recoverable Value:    ' + fmtUSD(latest.recovery90d),",
-      "          'Projected Payback Period:    ' + latest.paybackDays + ' Days',",
-      "          'Composite Risk Score:        ' + latest.riskScore + ' / 100',",
-      "          '--------------------------------------------------',",
-      "          'Assumptions: ' + fmtNum(metrics.seats) + ' seats | ' + fmtUSD(metrics.monthlySpend) + '/mo spend | ' + fmtNum(metrics.manualHours) + ' manual hrs/mo | ' + metrics.riskExposure + '/100 baseline risk'",
-      "        ].join('\\n');",
-      "        const blob = new Blob([brief], { type: 'text/plain;charset=utf-8' });",
-      '        const url = URL.createObjectURL(blob);',
-      "        const a = document.createElement('a');",
-      '        a.href = url;',
-      "        a.download = TARGET.slug + '-executive-brief.txt';",
-      '        document.body.appendChild(a); a.click(); document.body.removeChild(a);',
-      '        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);',
-      "        showToast('Downloaded executive brief');",
-      '      });',
       '    }',
       '',
       '    Object.keys(BOUNDS).forEach(function (key) {',
@@ -3715,7 +4051,7 @@
       '   - Zero backend servers, zero database, zero cookies, zero tracking beacons.',
       '   - Full DemoLab reactive data visualizations, photorealistic backdrop (inlined',
       '     or procedural Canvas 2D studio light-field), and GSAP motion choreography.',
-      '   - All internal studio tools have been completely stripped.',
+      '   - All internal studio tools and seller acquisition banners have been completely stripped.',
       '   - Works directly by double-clicking index.html locally OR hosting on any static CDN.',
       '2. README-HANDOVER.txt — This deployment guide.',
       '',
@@ -3729,7 +4065,7 @@
       'CUSTOMIZATION',
       '-------------',
       '- Open index.html in any text editor and locate `const TARGET = {...}` near the bottom',
-      '  to adjust brand hex color, copy, findings, default metrics, or your Stripe checkout link.',
+      '  to adjust brand hex color, copy, findings, or default metrics.',
       ''
     ].join('\n');
   }
@@ -3749,10 +4085,12 @@
       }
     }
 
-    // Fallback (e.g., opened via file://): clone live DOM, strip War-Room & generated viz nodes
+    // Fallback (e.g., opened via file://): clone live DOM, strip War-Room, seller CTAs & generated viz nodes
     const clone = document.documentElement.cloneNode(true);
     clone
-      .querySelectorAll('[data-warroom-only], #warroom-drawer, #btn-toggle-warroom, [data-viz-generated]')
+      .querySelectorAll(
+        '[data-warroom-only], [data-seller-only], #warroom-drawer, #btn-toggle-warroom, #buyout-banner, #wire-modal, [data-viz-generated]'
+      )
       .forEach(function (node) {
         if (node.parentNode) node.parentNode.removeChild(node);
       });
@@ -3776,10 +4114,15 @@
       }
     });
     clone.querySelectorAll('style').forEach(function (st) {
-      st.textContent = (st.textContent || '').replace(
-        /\/\*[\s]*WARROOM_CSS_START[\s]*\*\/[\s\S]*?\/\*[\s]*WARROOM_CSS_END[\s]*\*\//g,
-        ''
-      );
+      st.textContent = (st.textContent || '')
+        .replace(
+          /\/\*[\s]*WARROOM_CSS_START[\s]*\*\/[\s\S]*?\/\*[\s]*WARROOM_CSS_END[\s]*\*\//g,
+          ''
+        )
+        .replace(
+          /\/\*[\s]*SELLER_CSS_START[\s]*\*\/[\s\S]*?\/\*[\s]*SELLER_CSS_END[\s]*\*\//g,
+          ''
+        );
     });
 
     const serializer = new XMLSerializer();
@@ -3809,15 +4152,25 @@
     let html = results[0];
     const backdropDataUri = results[1];
 
-    // 1. Strip War-Room CSS block
+    // 1. Strip War-Room & Seller CSS blocks
     html = html.replace(
       /\/\*[\s]*WARROOM_CSS_START[\s]*\*\/[\s\S]*?\/\*[\s]*WARROOM_CSS_END[\s]*\*\//g,
+      ''
+    );
+    html = html.replace(
+      /\/\*[\s]*SELLER_CSS_START[\s]*\*\/[\s\S]*?\/\*[\s]*SELLER_CSS_END[\s]*\*\//g,
       ''
     );
 
     // 2. Strip War-Room HTML block
     html = html.replace(
       /<!--[\s]*WARROOM_START[\s]*-->[\s\S]*?<!--[\s]*WARROOM_END[\s]*-->/g,
+      ''
+    );
+
+    // 2b. Strip Seller Acquisition Banner & Fedwire Modal blocks
+    html = html.replace(
+      /<!--[\s]*SELLER_CTA_START[\s]*-->[\s\S]*?<!--[\s]*SELLER_CTA_END[\s]*-->/g,
       ''
     );
 
@@ -3842,19 +4195,15 @@
       return '--brand-accent: ' + safeAccent + ';';
     });
 
-    // 7. Build sanitized snapshot profile reflecting current slider values
+    // 7. Build sanitized buyer-only snapshot profile reflecting current slider values
     const snapshot = {
       slug: target.slug,
       company: target.company,
       vertical: target.vertical,
       accent: safeAccent,
       priceTier: target.priceTier,
-      buyoutPrice: target.buyoutPrice,
       headline: target.headline,
       subhead: target.subhead,
-      stripePaymentLink: sanitizeStripeUrl(
-        target.stripePaymentLink || state.config.stripePaymentLink
-      ),
       defaults: {
         seats: state.activeMetrics.seats,
         monthlySpend: state.activeMetrics.monthlySpend,
@@ -3942,6 +4291,7 @@
               deadlineIso: sanitizeString(data.deadlineIso, 40, DEFAULT_DEADLINE_ISO),
               revenueGoal: clampNumber(data.revenueGoal, 1000, 10000000, DEFAULT_REVENUE_GOAL),
               stripePaymentLink: sanitizeStripeUrl(data.stripePaymentLink),
+              wireConfig: sanitizeWireConfig(data.wireConfig),
               targets: data.targets
             };
           }
@@ -4009,6 +4359,8 @@
     dom.btnExportPreview = document.getElementById('btn-export-preview');
 
     dom.wireModal = document.getElementById('wire-modal');
+    dom.btnCopyWireRequest = document.getElementById('btn-copy-wire-request');
+    dom.btnPrintOrderForm = document.getElementById('btn-print-order-form');
 
     dom.warroomDrawer = document.getElementById('warroom-drawer');
     dom.btnToggleWarroom = document.getElementById('btn-toggle-warroom');
@@ -4024,8 +4376,11 @@
     dom.outputEmail = document.getElementById('output-email');
     dom.outputIpAgreement = document.getElementById('output-ip-agreement');
     dom.btnCopyEmail = document.getElementById('btn-copy-email');
+    dom.btnMailtoEmail = document.getElementById('btn-mailto-email');
+    dom.btnCopyIp = document.getElementById('btn-copy-ip');
     dom.btnCopyUrl = document.getElementById('btn-copy-url');
     dom.btnExportZip = document.getElementById('btn-export-zip');
+    dom.btnExportCsv = document.getElementById('btn-export-csv');
 
     dom.toast = document.getElementById('toast');
   }
@@ -4048,19 +4403,19 @@
       });
     });
 
-    // 2. Stripe Lock CTA (prevent broken placeholder navigation, allow real https:// links)
+    // 2. Stripe Lock CTA (prevent broken placeholder navigation, allow real https:// Stripe links)
     if (dom.btnStripeLock) {
       dom.btnStripeLock.addEventListener('click', function (event) {
         const currentHref = dom.btnStripeLock.getAttribute('href') || '';
         if (currentHref === DEFAULT_STRIPE_PLACEHOLDER) {
           event.preventDefault();
-          showToast('Configure Stripe Payment Link in targets.json or use Monday Fedwire Transfer.');
+          showToast('Configure Stripe Payment Link in targets.json or use Same-Day Fedwire / Invoice.');
           openWireModal();
         }
       });
     }
 
-    // 3. Fedwire Modal open / close
+    // 3. Fedwire Modal open / close & executive actions
     if (dom.btnWireModal) {
       dom.btnWireModal.addEventListener('click', openWireModal);
     }
@@ -4074,13 +4429,31 @@
         }
       });
     }
+    if (dom.btnCopyWireRequest) {
+      dom.btnCopyWireRequest.addEventListener('click', function () {
+        const text = buildWireRequestText(state.activeTarget);
+        if (text) {
+          copyToClipboard(text, 'Copied wire & invoice confirmation request');
+        }
+      });
+    }
+    if (dom.btnPrintOrderForm) {
+      dom.btnPrintOrderForm.addEventListener('click', function () {
+        if (typeof window.print === 'function') {
+          window.print();
+        }
+      });
+    }
 
-    // 4. White-Label ZIP Export buttons
+    // 4. Public Executive Brief (.txt) vs. War-Room Exclusive White-Label ZIP Export
     if (dom.btnExportPreview) {
-      dom.btnExportPreview.addEventListener('click', handleExportWhiteLabelZip);
+      dom.btnExportPreview.addEventListener('click', handleDownloadExecutiveBrief);
     }
     if (dom.btnExportZip) {
       dom.btnExportZip.addEventListener('click', handleExportWhiteLabelZip);
+    }
+    if (dom.btnExportCsv) {
+      dom.btnExportCsv.addEventListener('click', handleExportBlitzCsv);
     }
 
     // 5. War-Room Drawer Toggle & Optional Close Buttons
@@ -4138,11 +4511,21 @@
       dom.formAddTarget.addEventListener('submit', handleAddTargetSubmit);
     }
 
-    // 9. War-Room Copy Email & Copy Shareable URL
+    // 9. War-Room Copy Email, Copy IP Agreement & Copy Shareable URL
     if (dom.btnCopyEmail) {
       dom.btnCopyEmail.addEventListener('click', function () {
         if (dom.outputEmail) {
           copyToClipboard(dom.outputEmail.value, 'Copied 4-sentence executive outreach email');
+        }
+      });
+    }
+    if (dom.btnCopyIp) {
+      dom.btnCopyIp.addEventListener('click', function () {
+        if (dom.outputIpAgreement) {
+          copyToClipboard(
+            dom.outputIpAgreement.value,
+            'Copied 1-page Mutual IP Assignment Agreement'
+          );
         }
       });
     }
@@ -4196,14 +4579,15 @@
     state.config = {
       deadlineIso: loadedConfig.deadlineIso || DEFAULT_DEADLINE_ISO,
       revenueGoal: loadedConfig.revenueGoal || DEFAULT_REVENUE_GOAL,
-      stripePaymentLink: sanitizeStripeUrl(loadedConfig.stripePaymentLink)
+      stripePaymentLink: sanitizeStripeUrl(loadedConfig.stripePaymentLink),
+      wireConfig: sanitizeWireConfig(loadedConfig.wireConfig)
     };
     hydratePipeline(loadedConfig.targets);
 
     // Bind UI events
     bindEvents();
 
-    // Start 72-hour countdown clock
+    // Start live rolling countdown clock
     startCountdownClock();
 
     // Hydrate initial target (?t= / #cfg= / first target)

@@ -1,5 +1,5 @@
 {
-  "deadlineIso": "2026-12-14T23:30:00Z",
+  "deadlineIso": "2026-12-15T23:30:00Z",
   "revenueGoal": 47000,
   "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
   "targets": [
@@ -203,7 +203,7 @@
         {
           "severity": "Quick Win",
           "title": "Interactive 50-State AI Interview Compliance & Volume Calculator",
-          "impact": "Extends HeyMilo's Warden AI trust edge into a live enterprise conversion workbench before Monday close."
+          "impact": "Extends HeyMilo's Warden AI trust edge into a live enterprise conversion workbench for same-day enterprise rollout."
         }
       ]
     },
