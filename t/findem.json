@@ -1,0 +1,34 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "findem",
+      "company": "Findem",
+      "vertical": "ADMT dates (see the notes)",
+      "accent": "#635BFF",
+      "priceTier": 15000,
+      "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+      "headline": "ADMT Dates and Readiness Calculator",
+      "subhead": "A page built as a template for Findem: a calculator with round placeholder numbers. Change them to yours. Not legal advice.",
+      "defaults": {
+        "seats": 200,
+        "monthlySpend": 50000,
+        "manualHours": 100,
+        "riskExposure": 50
+      },
+      "findings": [
+        {
+          "severity": "Note",
+          "title": "ADMT-specific duties start Jan 1, 2027 according to Gouchev Law (Dec 9, 2026) and Wiley (Dec 9, 2026)",
+          "impact": "Primary pages read Dec 13, 2026: the CPPA Final Statement of Reasons (CA) and the Colorado General Assembly SB26-189 summary also give Jan 1, 2027. Whether a company or product is in scope is a legal question. Check with counsel. Not legal advice."
+        },
+        {
+          "severity": "Note",
+          "title": "This page is a template",
+          "impact": "The starting numbers are round placeholders, not anyone's data. Change them to yours. Not legal advice."
+        }
+      ]
+    }
+  ]
+}

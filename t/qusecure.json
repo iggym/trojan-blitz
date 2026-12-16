@@ -1,0 +1,29 @@
+{
+  "deadlineIso": "2027-01-01T06:00:00Z",
+  "stripePaymentLink": "https://buy.stripe.com/aFa9AS85RfnuetZ5yQ4sQ3R",
+  "targets": [
+    {
+      "slug": "qusecure",
+      "company": "QuSecure",
+      "vertical": "Readiness calculator template",
+      "accent": "#635BFF",
+      "priceTier": 12000,
+      "stripePaymentLink": "https://buy.stripe.com/cNi3cu4TF2AI0D98L24sQ3S",
+      "headline": "Readiness Calculator Template",
+      "subhead": "A page built as a template for QuSecure: a calculator with round placeholder numbers. Change them to yours. Not legal advice.",
+      "defaults": {
+        "seats": 200,
+        "monthlySpend": 50000,
+        "manualHours": 100,
+        "riskExposure": 50
+      },
+      "findings": [
+        {
+          "severity": "Note",
+          "title": "This page is a template",
+          "impact": "The starting numbers are round placeholders, not anyone's data. Change them to yours. Not legal advice."
+        }
+      ]
+    }
+  ]
+}
